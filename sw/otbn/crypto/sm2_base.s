@@ -763,6 +763,9 @@ proj_double:
  */
 scalar_mult_int:
 
+  /* init all-zero register */
+  bn.xor    w31, w31, w31
+
   /* load field modulus p from dmem
      w29 <= p = dmem[p256_p] */
   li        x2, 29
@@ -950,9 +953,6 @@ scalar_mult_int:
  */
 p256_base_mult:
 
-  /* init all-zero register */
-  bn.xor    w31, w31, w31
-
   /* Load first share of secret key d from dmem.
        w0,w1 = dmem[d0] */
   la        x16, d0
@@ -988,6 +988,67 @@ p256_base_mult:
   la        x22, y
   bn.sid    x2, 0(x22)
 
+  ret
+
+/**
+ * @param[in]  x21: dptr_x, pointer to affine x-coordinate in dmem
+ * @param[in]  x22: dptr_y, pointer to affine y-coordinate in dmem
+ * @param[out] x10: 0 if the point is invalid
+ */
+valid_point:
+  /* init all-zero register */
+  bn.xor    w31, w31, w31
+  /* load field modulus p from dmem
+     w29 <= p = dmem[p256_p] */
+  li        x2, 29
+  la        x3, p256_p
+  bn.lid    x2, 0(x3)
+
+  /* store modulus to MOD WSR */
+  bn.wsrw   MOD, w29
+
+  /* load lower 256 bit of Barrett constant u for modulus p from dmem
+     w28 <= u = dmem[p256_u_p] */
+  li        x2, 28
+  la        x3, p256_u_p
+  bn.lid    x2, 0(x3)
+
+  /* load domain parameter b from dmem
+     w27 <= b = dmem[p256_b] */
+  li        x2, 27
+  la        x3, p256_b
+  bn.lid    x2, 0(x3)
+
+  /* fetch x-coordinate from dmem
+     w26 = x_a <= dmem[x21] = dmem[dptr_x] */
+  li        x10, 26
+  bn.lid    x10, 0(x21)
+  bn.mov    w24, w26
+  bn.mov    w25, w26
+  /* w19 = x_a*x_a */
+  jal       x1, mod_mul_256x256
+  /* w24 = 3 */
+  bn.addi   w24, w31, 3
+  /* w24 = x_a^2 - 3 */
+  bn.subm   w24, w19, w24
+  bn.mov    w25, w19
+  /* w19 = x_a^3 - 3*x_a */
+  jal       x1, mod_mul_256x256
+  /* w26 = x_a^3 - 3*x_a + b */
+  bn.addm   w26, w19, w27
+  /* fetch y-coordinate from dmem
+     w24 = y_a <= dmem[x22] = dmem[dptr_y] */
+  li        x10, 24
+  bn.lid    x10, 0(x22)
+  bn.mov    w25, w24
+  /* w19 = y_a*y_a */
+  jal       x1, mod_mul_256x256
+
+  bn.cmp    w19, w26
+  /* Read the FG0.Z flag (position 3).
+     x10 <= 8 if FG0.Z else 0 */
+  csrrw     x10, FG0, x0
+  andi      x10, x10, 8
   ret
 
 .section .data
