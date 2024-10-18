@@ -16,7 +16,7 @@
 .globl scalar_mult_int
 .globl proj_add
 .globl proj_to_affine
-
+.globl valid_point
 /* Exposed only for testing or SCA purposes. */
 .globl mod_inv
 
@@ -1031,7 +1031,7 @@ valid_point:
   bn.addi   w24, w31, 3
   /* w24 = x_a^2 - 3 */
   bn.subm   w24, w19, w24
-  bn.mov    w25, w19
+  bn.mov    w25, w26
   /* w19 = x_a^3 - 3*x_a */
   jal       x1, mod_mul_256x256
   /* w26 = x_a^3 - 3*x_a + b */
