@@ -1,0 +1,208 @@
+
+Execution time
+--------------
+OTBN executed 800232 instructions in 847953 cycles.
+The execution stalled for 47721 cycles (6.0 percent).
+The execution would take 8.48 ms @ 100 MHz.
+
+
+Instruction frequencies
+-----------------------
+instruction      count
+-------------  -------
+bn.mulqacc      398016
+bn.mulqacc.so   132672
+bn.add           44480
+bn.rshi          34452
+bn.mov           31893
+bn.sel           24288
+bn.addm          23877
+jal              23401
+jalr             23401
+bn.addc          22112
+bn.sub           22112
+bn.subb          11056
+bn.subm           5769
+bn.lid             653
+bn.xor             323
+bn.addi            323
+bn.or              320
+addi               284
+beq                257
+andi               257
+csrrs              256
+lui                 14
+bn.sid               4
+bn.wsrw              2
+loopi                2
+lw                   1
+bn.cmp               1
+csrrw                1
+srli                 1
+sub                  1
+bn.wsrr              1
+bn.subi              1
+ecall                1
+
+
+Basic block statistics
+----------------------
+
+Number of instructions within a basic block
+
+  # of instr.    frequency
+-------------  -----------
+            1        12374
+            2         1188
+            3         1118
+            4         6093
+            5            1
+            6         1538
+            7          642
+            8         1605
+           12          643
+           15          320
+           16            1
+           17            1
+           18        11056
+           47        11056
+
+
+Number of instructions within an extended basic block
+
+  # of instr.    frequency
+-------------  -----------
+            5            1
+           76           34
+          146          221
+          223            1
+       765154            1
+
+Function call statistics
+------------------------
+Function 0x8b0 (sm2_get_k)
+  is called from the following functions
+    * 1 times by function 0x0 (start)
+  from the following call sites
+    * 1 times from 0x3c (random_keygen+0x4)
+  calls
+    no other function (leaf function).
+
+Function 0x4ec (p256_base_mult)
+  is called from the following functions
+    * 1 times by function 0x0 (start)
+  from the following call sites
+    * 1 times from 0x5c (p256_u_p+0x1c)
+  calls
+    no other function (leaf function).
+
+Function 0x3dc (scalar_mult_int)
+  is called from the following functions
+    * 1 times by function 0x60 (p256_n)
+  from the following call sites
+    * 1 times from 0x52c (p256_base_mult+0x40)
+  calls
+    no other function (leaf function).
+
+Function 0x3a0 (s_1)
+  is called from the following functions
+    * 321 times by function 0x60 (p256_n)
+  from the following call sites
+    * 320 times from 0x45c (proj_sG+0x3c)
+    * 1 times from 0x418 (scalar_mult_int+0x3c)
+  calls
+    no other function (leaf function).
+
+Function 0x198 (mod_mul_256x256)
+  is called from the following functions
+    * 11056 times by function 0x60 (p256_n)
+  from the following call sites
+    * 641 times from 0x1ec (proj_add+0x8)
+    * 641 times from 0x1fc (proj_add+0x18)
+    * 641 times from 0x20c (r+0xc)
+    * 641 times from 0x224 (s+0x4)
+    * 641 times from 0x240 (x)
+    * 641 times from 0x260 (y)
+    * 641 times from 0x278 (y+0x18)
+    * 641 times from 0x298 (x_r+0x18)
+    * 641 times from 0x2c8 (k0+0x28)
+    * 641 times from 0x2d8 (k0+0x38)
+    * 641 times from 0x2e8 (k1+0x8)
+    * 641 times from 0x2f8 (k1+0x18)
+    * 641 times from 0x308 (k1+0x28)
+    * 641 times from 0x318 (k1+0x38)
+    * 321 times from 0x3ac (s_1+0xc)
+    * 321 times from 0x3bc (s_1+0x1c)
+    * 320 times from 0x4b8 (_dmem_bss_end+0x38)
+    * 320 times from 0x4c8 (_dmem_bss_end+0x48)
+    * 320 times from 0x4d8 (_dmem_bss_end+0x58)
+    * 256 times from 0x36c (mod_inv+0x18)
+    * 222 times from 0x390 (mod_inv+0x3c)
+    * 1 times from 0x338 (proj_to_affine+0x14)
+    * 1 times from 0x348 (_dmem_bss_offset+0x8)
+  calls
+    no other function (leaf function).
+
+Function 0xdc (p256_reduce)
+  is called from the following functions
+    * 11056 times by function 0x60 (p256_n)
+  from the following call sites
+    * 11056 times from 0x1dc (HARDENED_BOOL_FALSE+0x8)
+  calls
+    no other function (leaf function).
+
+Function 0x3c8 (proj_double)
+  is called from the following functions
+    * 321 times by function 0x60 (p256_n)
+  from the following call sites
+    * 320 times from 0x458 (proj_sG+0x38)
+    * 1 times from 0x428 (proj_sG+0x8)
+  calls
+    no other function (leaf function).
+
+Function 0x1e4 (proj_add)
+  is called from the following functions
+    * 641 times by function 0x60 (p256_n)
+  from the following call sites
+    * 321 times from 0x3d4 (MODE_KEYGEN)
+    * 320 times from 0x47c (proj_sG+0x5c)
+  calls
+    no other function (leaf function).
+
+Function 0xbc (trigger_fault_if_fg0_z)
+  is called from the following functions
+    * 1 times by function 0x60 (p256_n)
+  from the following call sites
+    * 1 times from 0x4e4 (_dmem_bss_end+0x64)
+  calls
+    no other function (leaf function).
+
+Function 0x324 (proj_to_affine)
+  is called from the following functions
+    * 1 times by function 0x60 (p256_n)
+  from the following call sites
+    * 1 times from 0x530 (p256_base_mult+0x44)
+  calls
+    no other function (leaf function).
+
+Function 0x354 (mod_inv)
+  is called from the following functions
+    * 1 times by function 0x60 (p256_n)
+  from the following call sites
+    * 1 times from 0x328 (proj_to_affine+0x4)
+  calls
+    no other function (leaf function).
+
+
+Of a total of 23401 function calls, there were
+  11062 function calls to a function with only one call site (call/ret can be replaced with static jumps)
+  12339 leaf function calls (no function prologue/epilogue needed)
+Overall, 0 of 23401 (0.00 percent) calls need full function call semantics.
+
+
+Loop statistics
+---------------
+Loops: 2
+Loop body length (instructions): min: 14, max: 34, avg: 24.00
+Number of iterations: min: 256, max: 320, avg: 288.00
+

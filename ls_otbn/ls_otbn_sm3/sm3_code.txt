@@ -1,0 +1,939 @@
+SM3 哈希计算详细步骤
+====================
+输入消息: 'abc'
+
+=== 消息填充 ===
+原始消息: abc
+填充后消息 (十六进制):  61626380000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000018
+                       00800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008
+填充后消息长度: 64 字节
+2daef60e7a0b8f5e024c81cd2ab3109f2b4f155cf83adeb2ae5532f7 4a157fdf
+消息分组数: 1
+
+  .word 0x80636261
+  .zero 56
+  .word 0x18000000
+
+
+=== 初始化状态 ===
+初始向量 IV: ['0x7380166f', '0x4914b2b9', '0x172442d7', '0xda8a0600', '0xa96f30bc', '0x163138aa', '0xe38dee4d', '0xb0fb0e4e']
+
+=== 处理分组 1 ===
+分组数据 (16个字):
+  W[ 0] = 0x61626380
+  W[ 1] = 0x0
+  W[ 2] = 0x0
+  W[ 3] = 0x0
+  W[ 4] = 0x0
+  W[ 5] = 0x0
+  W[ 6] = 0x0
+  W[ 7] = 0x0
+  W[ 8] = 0x0
+  W[ 9] = 0x0
+  W[10] = 0x0
+  W[11] = 0x0
+  W[12] = 0x0
+  W[13] = 0x0
+  W[14] = 0x0
+  W[15] = 0x18
+
+=== 消息扩展 ===
+  W[16] = P1(W[0] XOR W[7] XOR (W[13] <<< 15)) XOR (W[3] <<< 7) XOR W[10] = 0x9092e200
+  W[17] = P1(W[1] XOR W[8] XOR (W[14] <<< 15)) XOR (W[4] <<< 7) XOR W[11] = 0x0
+  W[18] = P1(W[2] XOR W[9] XOR (W[15] <<< 15)) XOR (W[5] <<< 7) XOR W[12] = 0xc0606
+  W[19] = P1(W[3] XOR W[10] XOR (W[16] <<< 15)) XOR (W[6] <<< 7) XOR W[13] = 0x719c70ed
+  W[20] = P1(W[4] XOR W[11] XOR (W[17] <<< 15)) XOR (W[7] <<< 7) XOR W[14] = 0x0
+  W[21] = P1(W[5] XOR W[12] XOR (W[18] <<< 15)) XOR (W[8] <<< 7) XOR W[15] = 0x8001801f
+  W[22] = P1(W[6] XOR W[13] XOR (W[19] <<< 15)) XOR (W[9] <<< 7) XOR W[16] = 0x939f7da9
+  W[23] = P1(W[7] XOR W[14] XOR (W[20] <<< 15)) XOR (W[10] <<< 7) XOR W[17] = 0x0
+  W[24] = P1(W[8] XOR W[15] XOR (W[21] <<< 15)) XOR (W[11] <<< 7) XOR W[18] = 0x2c6fa1f9
+  W[25] = P1(W[9] XOR W[16] XOR (W[22] <<< 15)) XOR (W[12] <<< 7) XOR W[19] = 0xadaaef14
+  W[26] = P1(W[10] XOR W[17] XOR (W[23] <<< 15)) XOR (W[13] <<< 7) XOR W[20] = 0x0
+  W[27] = P1(W[11] XOR W[18] XOR (W[24] <<< 15)) XOR (W[14] <<< 7) XOR W[21] = 0x1801e
+  W[28] = P1(W[12] XOR W[19] XOR (W[25] <<< 15)) XOR (W[15] <<< 7) XOR W[22] = 0x9a965f89
+  W[29] = P1(W[13] XOR W[20] XOR (W[26] <<< 15)) XOR (W[16] <<< 7) XOR W[23] = 0x49710048
+  W[30] = P1(W[14] XOR W[21] XOR (W[27] <<< 15)) XOR (W[17] <<< 7) XOR W[24] = 0x23ce86a1
+  W[31] = P1(W[15] XOR W[22] XOR (W[28] <<< 15)) XOR (W[18] <<< 7) XOR W[25] = 0xb2d12f1b
+  W[32] = P1(W[16] XOR W[23] XOR (W[29] <<< 15)) XOR (W[19] <<< 7) XOR W[26] = 0xe1dae338
+  W[33] = P1(W[17] XOR W[24] XOR (W[30] <<< 15)) XOR (W[20] <<< 7) XOR W[27] = 0xf8061807
+  W[34] = P1(W[18] XOR W[25] XOR (W[31] <<< 15)) XOR (W[21] <<< 7) XOR W[28] = 0x55d68be
+  W[35] = P1(W[19] XOR W[26] XOR (W[32] <<< 15)) XOR (W[22] <<< 7) XOR W[29] = 0x86cfd481
+  W[36] = P1(W[20] XOR W[27] XOR (W[33] <<< 15)) XOR (W[23] <<< 7) XOR W[30] = 0x1f447d83
+  W[37] = P1(W[21] XOR W[28] XOR (W[34] <<< 15)) XOR (W[24] <<< 7) XOR W[31] = 0xd9023dbf
+  W[38] = P1(W[22] XOR W[29] XOR (W[35] <<< 15)) XOR (W[25] <<< 7) XOR W[32] = 0x185898e0
+  W[39] = P1(W[23] XOR W[30] XOR (W[36] <<< 15)) XOR (W[26] <<< 7) XOR W[33] = 0xe0061807
+  W[40] = P1(W[24] XOR W[31] XOR (W[37] <<< 15)) XOR (W[27] <<< 7) XOR W[34] = 0x50df55c
+  W[41] = P1(W[25] XOR W[32] XOR (W[38] <<< 15)) XOR (W[28] <<< 7) XOR W[35] = 0xcde0104c
+  W[42] = P1(W[26] XOR W[33] XOR (W[39] <<< 15)) XOR (W[29] <<< 7) XOR W[36] = 0xa5b9c955
+  W[43] = P1(W[27] XOR W[34] XOR (W[40] <<< 15)) XOR (W[30] <<< 7) XOR W[37] = 0xa7df0184
+  W[44] = P1(W[28] XOR W[35] XOR (W[41] <<< 15)) XOR (W[31] <<< 7) XOR W[38] = 0x6e46cd08
+  W[45] = P1(W[29] XOR W[36] XOR (W[42] <<< 15)) XOR (W[32] <<< 7) XOR W[39] = 0xe3babdf8
+  W[46] = P1(W[30] XOR W[37] XOR (W[43] <<< 15)) XOR (W[33] <<< 7) XOR W[40] = 0x70caa422
+  W[47] = P1(W[31] XOR W[38] XOR (W[44] <<< 15)) XOR (W[34] <<< 7) XOR W[41] = 0x353af50
+  W[48] = P1(W[32] XOR W[39] XOR (W[45] <<< 15)) XOR (W[35] <<< 7) XOR W[42] = 0xa92dbca1
+  W[49] = P1(W[33] XOR W[40] XOR (W[46] <<< 15)) XOR (W[36] <<< 7) XOR W[43] = 0x5f33cfd2
+  W[50] = P1(W[34] XOR W[41] XOR (W[47] <<< 15)) XOR (W[37] <<< 7) XOR W[44] = 0xe16f6e89
+  W[51] = P1(W[35] XOR W[42] XOR (W[48] <<< 15)) XOR (W[38] <<< 7) XOR W[45] = 0xf70fe941
+  W[52] = P1(W[36] XOR W[43] XOR (W[49] <<< 15)) XOR (W[39] <<< 7) XOR W[46] = 0xca5462dc
+  W[53] = P1(W[37] XOR W[44] XOR (W[50] <<< 15)) XOR (W[40] <<< 7) XOR W[47] = 0x85a90152
+  W[54] = P1(W[38] XOR W[45] XOR (W[51] <<< 15)) XOR (W[41] <<< 7) XOR W[48] = 0x76af6296
+  W[55] = P1(W[39] XOR W[46] XOR (W[52] <<< 15)) XOR (W[42] <<< 7) XOR W[49] = 0xc922bdb2
+  W[56] = P1(W[40] XOR W[47] XOR (W[53] <<< 15)) XOR (W[43] <<< 7) XOR W[50] = 0x68378cf5
+  W[57] = P1(W[41] XOR W[48] XOR (W[54] <<< 15)) XOR (W[44] <<< 7) XOR W[51] = 0x97585344
+  W[58] = P1(W[42] XOR W[49] XOR (W[55] <<< 15)) XOR (W[45] <<< 7) XOR W[52] = 0x9008723
+  W[59] = P1(W[43] XOR W[50] XOR (W[56] <<< 15)) XOR (W[46] <<< 7) XOR W[53] = 0x86faee74
+  W[60] = P1(W[44] XOR W[51] XOR (W[57] <<< 15)) XOR (W[47] <<< 7) XOR W[54] = 0x2ab908b0
+  W[61] = P1(W[45] XOR W[52] XOR (W[58] <<< 15)) XOR (W[48] <<< 7) XOR W[55] = 0x4a64bc50
+  W[62] = P1(W[46] XOR W[53] XOR (W[59] <<< 15)) XOR (W[49] <<< 7) XOR W[56] = 0x864e6e08
+  W[63] = P1(W[47] XOR W[54] XOR (W[60] <<< 15)) XOR (W[50] <<< 7) XOR W[57] = 0xf07e6590
+  W[64] = P1(W[48] XOR W[55] XOR (W[61] <<< 15)) XOR (W[51] <<< 7) XOR W[58] = 0x325c8f78
+  W[65] = P1(W[49] XOR W[56] XOR (W[62] <<< 15)) XOR (W[52] <<< 7) XOR W[59] = 0xaccb8011
+  W[66] = P1(W[50] XOR W[57] XOR (W[63] <<< 15)) XOR (W[53] <<< 7) XOR W[60] = 0xe11db9dd
+  W[67] = P1(W[51] XOR W[58] XOR (W[64] <<< 15)) XOR (W[54] <<< 7) XOR W[61] = 0xb99c0545
+  W'[ 0] = W[0] XOR W[4] = 0x61626380
+  W'[ 1] = W[1] XOR W[5] = 0x0
+  W'[ 2] = W[2] XOR W[6] = 0x0
+  W'[ 3] = W[3] XOR W[7] = 0x0
+  W'[ 4] = W[4] XOR W[8] = 0x0
+  W'[ 5] = W[5] XOR W[9] = 0x0
+  W'[ 6] = W[6] XOR W[10] = 0x0
+  W'[ 7] = W[7] XOR W[11] = 0x0
+  W'[ 8] = W[8] XOR W[12] = 0x0
+  W'[ 9] = W[9] XOR W[13] = 0x0
+  W'[10] = W[10] XOR W[14] = 0x0
+  W'[11] = W[11] XOR W[15] = 0x18
+  W'[12] = W[12] XOR W[16] = 0x9092e200
+  W'[13] = W[13] XOR W[17] = 0x0
+  W'[14] = W[14] XOR W[18] = 0xc0606
+  W'[15] = W[15] XOR W[19] = 0x719c70f5
+  W'[16] = W[16] XOR W[20] = 0x9092e200
+  W'[17] = W[17] XOR W[21] = 0x8001801f
+  W'[18] = W[18] XOR W[22] = 0x93937baf
+  W'[19] = W[19] XOR W[23] = 0x719c70ed
+  W'[20] = W[20] XOR W[24] = 0x2c6fa1f9
+  W'[21] = W[21] XOR W[25] = 0x2dab6f0b
+  W'[22] = W[22] XOR W[26] = 0x939f7da9
+  W'[23] = W[23] XOR W[27] = 0x1801e
+  W'[24] = W[24] XOR W[28] = 0xb6f9fe70
+  W'[25] = W[25] XOR W[29] = 0xe4dbef5c
+  W'[26] = W[26] XOR W[30] = 0x23ce86a1
+  W'[27] = W[27] XOR W[31] = 0xb2d0af05
+  W'[28] = W[28] XOR W[32] = 0x7b4cbcb1
+  W'[29] = W[29] XOR W[33] = 0xb177184f
+  W'[30] = W[30] XOR W[34] = 0x2693ee1f
+  W'[31] = W[31] XOR W[35] = 0x341efb9a
+  W'[32] = W[32] XOR W[36] = 0xfe9e9ebb
+  W'[33] = W[33] XOR W[37] = 0x210425b8
+  W'[34] = W[34] XOR W[38] = 0x1d05f05e
+  W'[35] = W[35] XOR W[39] = 0x66c9cc86
+  W'[36] = W[36] XOR W[40] = 0x1a4988df
+  W'[37] = W[37] XOR W[41] = 0x14e22df3
+  W'[38] = W[38] XOR W[42] = 0xbde151b5
+  W'[39] = W[39] XOR W[43] = 0x47d91983
+  W'[40] = W[40] XOR W[44] = 0x6b4b3854
+  W'[41] = W[41] XOR W[45] = 0x2e5aadb4
+  W'[42] = W[42] XOR W[46] = 0xd5736d77
+  W'[43] = W[43] XOR W[47] = 0xa48caed4
+  W'[44] = W[44] XOR W[48] = 0xc76b71a9
+  W'[45] = W[45] XOR W[49] = 0xbc89722a
+  W'[46] = W[46] XOR W[50] = 0x91a5caab
+  W'[47] = W[47] XOR W[51] = 0xf45c4611
+  W'[48] = W[48] XOR W[52] = 0x6379de7d
+  W'[49] = W[49] XOR W[53] = 0xda9ace80
+  W'[50] = W[50] XOR W[54] = 0x97c00c1f
+  W'[51] = W[51] XOR W[55] = 0x3e2d54f3
+  W'[52] = W[52] XOR W[56] = 0xa263ee29
+  W'[53] = W[53] XOR W[57] = 0x12f15216
+  W'[54] = W[54] XOR W[58] = 0x7fafe5b5
+  W'[55] = W[55] XOR W[59] = 0x4fd853c6
+  W'[56] = W[56] XOR W[60] = 0x428e8445
+  W'[57] = W[57] XOR W[61] = 0xdd3cef14
+  W'[58] = W[58] XOR W[62] = 0x8f4ee92b
+  W'[59] = W[59] XOR W[63] = 0x76848be4
+  W'[60] = W[60] XOR W[64] = 0x18e587c8
+  W'[61] = W[61] XOR W[65] = 0xe6af3c41
+  W'[62] = W[62] XOR W[66] = 0x6753d7d5
+  W'[63] = W[63] XOR W[67] = 0x49e260d5
+
+=== 压缩函数 ===
+初始工作变量:
+  A = 0x7380166f, B = 0x4914b2b9, C = 0x172442d7, D = 0xda8a0600
+  E = 0xa96f30bc, F = 0x163138aa, G = 0xe38dee4d, H = 0xb0fb0e4e
+
+--- 第  0 轮 ---
+cshift_left(A, 12) ==  0x166f738
+E ==  0xa96f30bc
+T_t << t ==  0 0x79cc4519
+  SS1 = ((A <<< 12) + E + T0 <<< 0) <<< 7 = 0x51368692
+  SS2 = SS1 XOR (A <<< 12) = 0x505071aa
+ FFj(A, B, C, j) = 0xe308a5d6
+  TT1 = FF0(A,B,C) + D + SS2 + W'[0] = 0xb9edc12b
+  TT2 = GG0(E,F,G) + H + SS1 + W[0] = 0xc067debb
+  更新后: A = 0xb9edc12b, B = 0x7380166f, C = 0x29657292, D = 0x172442d7
+          E = 0xb2ad29f4, F = 0xa96f30bc, G = 0xc550b189, H = 0xe38dee4d
+
+--- 第  1 轮 ---
+cshift_left(A, 12) ==  0xdc12bb9e
+E ==  0xb2ad29f4
+T_t << t ==  1 0xf3988a32
+  SS1 = ((A <<< 12) + E + T1 <<< 1) <<< 7 = 0x2c37e241
+  SS2 = SS1 XOR (A <<< 12) = 0xf02559df
+ FFj(A, B, C, j) = 0x53935d40
+  TT1 = FF1(A,B,C) + D + SS2 + W'[1] = 0xea52428c
+  TT2 = GG1(E,F,G) + H + SS1 + W[1] = 0xee58794f
+  更新后: A = 0xea52428c, B = 0xb9edc12b, C = 0x2cdee7, D = 0x29657292
+          E = 0xac353a23, F = 0xb2ad29f4, G = 0x85e54b79, H = 0xc550b189
+
+--- 第  2 轮 ---
+cshift_left(A, 12) ==  0x2428cea5
+E ==  0xac353a23
+T_t << t ==  2 0xe7311465
+  SS1 = ((A <<< 12) + E + T2 <<< 2) <<< 7 = 0xc78e96db
+  SS2 = SS1 XOR (A <<< 12) = 0xe3a6587e
+ FFj(A, B, C, j) = 0x514f3daf
+  TT1 = FF2(A,B,C) + D + SS2 + W'[2] = 0x609f2850
+  TT2 = GG2(E,F,G) + H + SS1 + W[2] = 0x285ca112
+  更新后: A = 0x609f2850, B = 0xea52428c, C = 0xdb825773, D = 0x2cdee7
+          E = 0xd33ad5fb, F = 0xac353a23, G = 0x4fa59569, H = 0x85e54b79
+
+--- 第  3 轮 ---
+cshift_left(A, 12) ==  0xf2850609
+E ==  0xd33ad5fb
+T_t << t ==  3 0xce6228cb
+  SS1 = ((A <<< 12) + E + T3 <<< 3) <<< 7 = 0x110267ca
+  SS2 = SS1 XOR (A <<< 12) = 0xe38761c3
+ FFj(A, B, C, j) = 0xf1194fdd
+  TT1 = FF3(A,B,C) + D + SS2 + W'[3] = 0x35037e59
+  TT2 = GG3(E,F,G) + H + SS1 + W[3] = 0xc7922df4
+  更新后: A = 0x35037e59, B = 0x609f2850, C = 0xa48519d4, D = 0xdb825773
+          E = 0xb8204b5f, F = 0xd33ad5fb, G = 0xd11d61a9, H = 0x4fa59569
+
+--- 第  4 轮 ---
+cshift_left(A, 12) ==  0x37e59350
+E ==  0xb8204b5f
+T_t << t ==  4 0x9cc45197
+  SS1 = ((A <<< 12) + E + T4 <<< 4) <<< 7 = 0x65182346
+  SS2 = SS1 XOR (A <<< 12) = 0x52fdb016
+ FFj(A, B, C, j) = 0x14ca89fe
+  TT1 = FF4(A,B,C) + D + SS2 + W'[4] = 0x1f995766
+  TT2 = GG4(E,F,G) + H + SS1 + W[4] = 0x6ec5b7bc
+  更新后: A = 0x1f995766, B = 0x35037e59, C = 0x3e50a0c1, D = 0xa48519d4
+          E = 0x8ad212ea, F = 0xb8204b5f, G = 0xafde99d6, H = 0xd11d61a9
+
+--- 第  5 轮 ---
+cshift_left(A, 12) ==  0x957661f9
+E ==  0x8ad212ea
+T_t << t ==  5 0x3988a32f
+  SS1 = ((A <<< 12) + E + T5 <<< 5) <<< 7 = 0xe88c092c
+  SS2 = SS1 XOR (A <<< 12) = 0x7dfa68d5
+ FFj(A, B, C, j) = 0x2e2fe9ab
+  TT1 = FF5(A,B,C) + D + SS2 + W'[5] = 0x374a0ca7
+  TT2 = GG5(E,F,G) + H + SS1 + W[5] = 0x56d62b38
+  更新后: A = 0x374a0ca7, B = 0x1f995766, C = 0x6fcb26a, D = 0x3e50a0c1
+          E = 0xacf0f639, F = 0x8ad212ea, G = 0x5afdc102, H = 0xafde99d6
+
+--- 第  6 轮 ---
+cshift_left(A, 12) ==  0xa0ca7374
+E ==  0xacf0f639
+T_t << t ==  6 0x7311465e
+  SS1 = ((A <<< 12) + E + T6 <<< 6) <<< 7 = 0x665805e0
+  SS2 = SS1 XOR (A <<< 12) = 0xc6927694
+ FFj(A, B, C, j) = 0x36f7c198
+  TT1 = FF6(A,B,C) + D + SS2 + W'[6] = 0x33130100
+  TT2 = GG6(E,F,G) + H + SS1 + W[6] = 0x9315c587
+  更新后: A = 0x33130100, B = 0x374a0ca7, C = 0x32aecc3f, D = 0x6fcb26a
+          E = 0x3391ec8a, F = 0xacf0f639, G = 0x97545690, H = 0x5afdc102
+
+--- 第  7 轮 ---
+cshift_left(A, 12) ==  0x30100331
+E ==  0x3391ec8a
+T_t << t ==  7 0xe6228cbc
+  SS1 = ((A <<< 12) + E + T7 <<< 7) <<< 7 = 0xe23e3ba4
+  SS2 = SS1 XOR (A <<< 12) = 0xd22e3895
+ FFj(A, B, C, j) = 0xb728e3f9
+  TT1 = FF7(A,B,C) + D + SS2 + W'[7] = 0x1022ac97
+  TT2 = GG7(E,F,G) + H + SS1 + W[7] = 0x457148c9
+  更新后: A = 0x1022ac97, B = 0x33130100, C = 0x94194e6e, D = 0x32aecc3f
+          E = 0x367250a1, F = 0x3391ec8a, G = 0xb1cd6787, H = 0x97545690
+
+--- 第  8 轮 ---
+cshift_left(A, 12) ==  0x2ac97102
+E ==  0x367250a1
+T_t << t ==  8 0xcc451979
+  SS1 = ((A <<< 12) + E + T8 <<< 8) <<< 7 = 0xc06d8e16
+  SS2 = SS1 XOR (A <<< 12) = 0xeaa4ff14
+ FFj(A, B, C, j) = 0xe25c03bd
+  TT1 = FF8(A,B,C) + D + SS2 + W'[8] = 0xd47caf4c
+  TT2 = GG8(E,F,G) + H + SS1 + W[8] = 0xbf0c052
+  更新后: A = 0xd47caf4c, B = 0x1022ac97, C = 0x26020066, D = 0x94194e6e
+          E = 0x6ad473a4, F = 0x367250a1, G = 0x64519c8f, H = 0xb1cd6787
+
+--- 第  9 轮 ---
+cshift_left(A, 12) ==  0xcaf4cd47
+E ==  0x6ad473a4
+T_t << t ==  9 0x988a32f3
+  SS1 = ((A <<< 12) + E + T9 <<< 9) <<< 7 = 0x29b9ef67
+  SS2 = SS1 XOR (A <<< 12) = 0xe34d2220
+ FFj(A, B, C, j) = 0xc8e7f527
+  TT1 = FF9(A,B,C) + D + SS2 + W'[9] = 0x59c2744b
+  TT2 = GG9(E,F,G) + H + SS1 + W[9] = 0x147f1678
+  更新后: A = 0x59c2744b, B = 0xd47caf4c, C = 0x45592e20, D = 0x26020066
+          E = 0xc6a3ceae, F = 0x6ad473a4, G = 0x8509b392, H = 0x64519c8f
+
+--- 第 10 轮 ---
+cshift_left(A, 12) ==  0x2744b59c
+E ==  0xc6a3ceae
+T_t << t ==  10 0x311465e7
+  SS1 = ((A <<< 12) + E + T10 <<< 10) <<< 7 = 0x7e75188f
+  SS2 = SS1 XOR (A <<< 12) = 0x5931ad13
+ FFj(A, B, C, j) = 0xe8874f43
+  TT1 = FF10(A,B,C) + D + SS2 + W'[10] = 0x481ba2a0
+  TT2 = GG10(E,F,G) + H + SS1 + W[10] = 0xc44c3b6
+  更新后: A = 0x481ba2a0, B = 0x59c2744b, C = 0xf95e99a8, D = 0x45592e20
+          E = 0x2afb727, F = 0xc6a3ceae, G = 0x9d2356a3, H = 0x8509b392
+
+--- 第 11 轮 ---
+cshift_left(A, 12) ==  0xba2a0481
+E ==  0x2afb727
+T_t << t ==  11 0x6228cbce
+  SS1 = ((A <<< 12) + E + T11 <<< 11) <<< 7 = 0x8143bb0f
+  SS2 = SS1 XOR (A <<< 12) = 0x3b69bf8e
+ FFj(A, B, C, j) = 0xa5b9091a
+  TT1 = FF11(A,B,C) + D + SS2 + W'[11] = 0x694a3d09
+  TT2 = GG11(E,F,G) + H + SS1 + W[11] = 0x5f7c9dcb
+  更新后: A = 0x694a3d09, B = 0x481ba2a0, C = 0x84e896b3, D = 0xf95e99a8
+          E = 0x9dd1b58c, F = 0x2afb727, G = 0x7576351e, H = 0x9d2356a3
+
+--- 第 12 轮 ---
+cshift_left(A, 12) ==  0xa3d09694
+E ==  0x9dd1b58c
+T_t << t ==  12 0xc451979c
+  SS1 = ((A <<< 12) + E + T12 <<< 12) <<< 7 = 0xf9f1de02
+  SS2 = SS1 XOR (A <<< 12) = 0x5a214896
+ FFj(A, B, C, j) = 0xd7c4b0c1
+  TT1 = FF12(A,B,C) + D + SS2 + W'[12] = 0x89cbcd58
+  TT2 = GG12(E,F,G) + H + SS1 + W[12] = 0x811d6c5a
+  更新后: A = 0x89cbcd58, B = 0x694a3d09, C = 0x37454090, D = 0x84e896b3
+          E = 0x6370db62, F = 0x9dd1b58c, G = 0xb938157d, H = 0x7576351e
+
+--- 第 13 轮 ---
+cshift_left(A, 12) ==  0xbcd5889c
+E ==  0x6370db62
+T_t << t ==  13 0x88a32f39
+  SS1 = ((A <<< 12) + E + T13 <<< 13) <<< 7 = 0x74c99bd4
+  SS2 = SS1 XOR (A <<< 12) = 0xc81c1348
+ FFj(A, B, C, j) = 0x39788536
+  TT1 = FF13(A,B,C) + D + SS2 + W'[13] = 0x24c95abc
+  TT2 = GG13(E,F,G) + H + SS1 + W[13] = 0x31d94c85
+  更新后: A = 0x24c95abc, B = 0x89cbcd58, C = 0x947a12d2, D = 0x37454090
+          E = 0x1a4a2554, F = 0x6370db62, G = 0xac64ee8d, H = 0xb938157d
+
+--- 第 14 轮 ---
+cshift_left(A, 12) ==  0x95abc24c
+E ==  0x1a4a2554
+T_t << t ==  14 0x11465e73
+  SS1 = ((A <<< 12) + E + T14 <<< 14) <<< 7 = 0x9e2309e0
+  SS2 = SS1 XOR (A <<< 12) = 0xb88cbac
+ FFj(A, B, C, j) = 0xcf017cd7
+  TT1 = FF14(A,B,C) + D + SS2 + W'[14] = 0x7c529778
+  TT2 = GG14(E,F,G) + H + SS1 + W[14] = 0x2cb93018
+  更新后: A = 0x7c529778, B = 0x24c95abc, C = 0x979ab113, D = 0x947a12d2
+          E = 0x3ee95933, F = 0x1a4a2554, G = 0xdb131b86, H = 0xac64ee8d
+
+--- 第 15 轮 ---
+cshift_left(A, 12) ==  0x297787c5
+E ==  0x3ee95933
+T_t << t ==  15 0x228cbce6
+  SS1 = ((A <<< 12) + E + T15 <<< 15) <<< 7 = 0x76ceef45
+  SS2 = SS1 XOR (A <<< 12) = 0x5fb96880
+ FFj(A, B, C, j) = 0xda36862f
+  TT1 = FF15(A,B,C) + D + SS2 + W'[15] = 0x34d1691e
+  TT2 = GG15(E,F,G) + H + SS1 + W[15] = 0x22e445cb
+  更新后: A = 0x34d1691e, B = 0x7c529778, C = 0x92b57849, D = 0x979ab113
+          E = 0x61f99646, F = 0x3ee95933, G = 0x2aa0d251, H = 0xdb131b86
+
+--- 第 16 轮 ---
+cshift_left(A, 12) ==  0x1691e34d
+E ==  0x61f99646
+T_t << t ==  16 0x9d8a7a87
+  SS1 = ((A <<< 12) + E + T16 <<< 16) <<< 7 = 0xafa0d0b
+  SS2 = SS1 XOR (A <<< 12) = 0x1c6bee46
+ FFj(A, B, C, j) = 0x356af8b8
+  TT1 = FF16(A,B,C) + D + SS2 + W'[16] = 0x796afab1
+  TT2 = GG16(E,F,G) + H + SS1 + W[16] = 0xa1895aa4
+  更新后: A = 0x796afab1, B = 0x34d1691e, C = 0xa52ef0f8, D = 0x92b57849
+          E = 0x67550f5, F = 0x61f99646, G = 0xc999f74a, H = 0x2aa0d251
+0x2aa0d251 c999f74a 61f99646 067550f5 92b57849 a52ef0f8 34d1691e 796afab1
+--- 第 17 轮 ---
+cshift_left(A, 12) ==  0xafab1796
+E ==  0x67550f5
+T_t << t ==  17 0x3b14f50f
+  SS1 = ((A <<< 12) + E + T17 <<< 17) <<< 7 = 0x9aaecd78
+  SS2 = SS1 XOR (A <<< 12) = 0x3505daee
+ FFj(A, B, C, j) = 0x7962fc29
+  TT1 = FF17(A,B,C) + D + SS2 + W'[17] = 0x7d27cc0e
+  TT2 = GG17(E,F,G) + H + SS1 + W[17] = 0x8f495717
+  更新后: A = 0x7d27cc0e, B = 0x796afab1, C = 0xa2d23c69, D = 0xa52ef0f8
+          E = 0xb3c8669b, F = 0x67550f5, G = 0xb2330fcc, H = 0xc999f74a
+
+--- 第 18 轮 ---
+cshift_left(A, 12) ==  0x7cc0e7d2
+E ==  0xb3c8669b
+T_t << t ==  18 0x7629ea1e
+  SS1 = ((A <<< 12) + E + T18 <<< 18) <<< 7 = 0x599c45d3
+  SS2 = SS1 XOR (A <<< 12) = 0x255ca201
+ FFj(A, B, C, j) = 0xd5a74ad2
+  TT1 = FF18(A,B,C) + D + SS2 + W'[18] = 0xd7820ad1
+  TT2 = GG18(E,F,G) + H + SS1 + W[18] = 0x25b58cf8
+  更新后: A = 0xd7820ad1, B = 0x7d27cc0e, C = 0xd5f562f2, D = 0xa2d23c69
+          E = 0x575c37d8, F = 0xb3c8669b, G = 0x87a833aa, H = 0xb2330fcc
+
+--- 第 19 轮 ---
+cshift_left(A, 12) ==  0x20ad1d78
+E ==  0x575c37d8
+T_t << t ==  19 0xec53d43c
+  SS1 = ((A <<< 12) + E + T19 <<< 19) <<< 7 = 0x2e94c632
+  SS2 = SS1 XOR (A <<< 12) = 0xe39db4a
+ FFj(A, B, C, j) = 0xdf8a1af2
+  TT1 = FF19(A,B,C) + D + SS2 + W'[19] = 0xf84fd372
+  TT2 = GG19(E,F,G) + H + SS1 + W[19] = 0xe64c6da5
+  更新后: A = 0xf84fd372, B = 0xd7820ad1, C = 0x4f981cfa, D = 0xd5f562f2
+          E = 0xa5dceaf1, F = 0x575c37d8, G = 0x34dd9e43, H = 0x87a833aa
+
+--- 第 20 轮 ---
+cshift_left(A, 12) ==  0xfd372f84
+E ==  0xa5dceaf1
+T_t << t ==  20 0xd8a7a879
+  SS1 = ((A <<< 12) + E + T20 <<< 20) <<< 7 = 0xdde1773d
+  SS2 = SS1 XOR (A <<< 12) = 0x20d658b9
+ FFj(A, B, C, j) = 0x45f3b6
+  TT1 = FF20(A,B,C) + D + SS2 + W'[20] = 0x2c57896
+  TT2 = GG20(E,F,G) + H + SS1 + W[20] = 0x7ae6e1b9
+  更新后: A = 0x2c57896, B = 0xf84fd372, C = 0x415a3af, D = 0x4f981cfa
+          E = 0x74576681, F = 0xa5dceaf1, G = 0xbec2bae1, H = 0x34dd9e43
+
+--- 第 21 轮 ---
+cshift_left(A, 12) ==  0x5789602c
+E ==  0x74576681
+T_t << t ==  21 0xb14f50f3
+  SS1 = ((A <<< 12) + E + T21 <<< 21) <<< 7 = 0x980bd03e
+  SS2 = SS1 XOR (A <<< 12) = 0xcf82b012
+ FFj(A, B, C, j) = 0xf846dd4
+  TT1 = FF21(A,B,C) + D + SS2 + W'[21] = 0x4d0c2fcd
+  TT2 = GG21(E,F,G) + H + SS1 + W[21] = 0xfbbfe981
+  更新后: A = 0x4d0c2fcd, B = 0x2c57896, C = 0x9fa6e5f0, D = 0x415a3af
+          E = 0x576f1d09, F = 0x74576681, G = 0x578d2ee7, H = 0xbec2bae1
+
+--- 第 22 轮 ---
+cshift_left(A, 12) ==  0xc2fcd4d0
+E ==  0x576f1d09
+T_t << t ==  22 0x629ea1e7
+  SS1 = ((A <<< 12) + E + T22 <<< 22) <<< 7 = 0x8549e03e
+  SS2 = SS1 XOR (A <<< 12) = 0x47b534ee
+ FFj(A, B, C, j) = 0xceec2c0d
+  TT1 = FF22(A,B,C) + D + SS2 + W'[22] = 0xeeeec41a
+  TT2 = GG22(E,F,G) + H + SS1 + W[22] = 0x2c733faf
+  更新后: A = 0xeeeec41a, B = 0x4d0c2fcd, C = 0x8af12c05, D = 0x9fa6e5f0
+          E = 0xb5523911, F = 0x576f1d09, G = 0x340ba2bb, H = 0x578d2ee7
+
+--- 第 23 轮 ---
+cshift_left(A, 12) ==  0xec41aeee
+E ==  0xb5523911
+T_t << t ==  23 0xc53d43ce
+  SS1 = ((A <<< 12) + E + T23 <<< 23) <<< 7 = 0x6895e6b3
+  SS2 = SS1 XOR (A <<< 12) = 0x84d4485d
+ FFj(A, B, C, j) = 0xfa6eda1a
+  TT1 = FF23(A,B,C) + D + SS2 + W'[23] = 0xf368da78
+  TT2 = GG23(E,F,G) + H + SS1 + W[23] = 0xd56eb145
+  更新后: A = 0xf368da78, B = 0xeeeec41a, C = 0x185f9a9a, D = 0x8af12c05
+          E = 0x6a879032, F = 0xb5523911, G = 0xe84abb78, H = 0x340ba2bb
+
+--- 第 24 轮 ---
+cshift_left(A, 12) ==  0x8da78f36
+E ==  0x6a879032
+T_t << t ==  24 0x8a7a879d
+  SS1 = ((A <<< 12) + E + T24 <<< 24) <<< 7 = 0x54d382c1
+  SS2 = SS1 XOR (A <<< 12) = 0xd9740df7
+ FFj(A, B, C, j) = 0xd5c812dc
+  TT1 = FF24(A,B,C) + D + SS2 + W'[24] = 0x15ce1286
+  TT2 = GG24(E,F,G) + H + SS1 + W[24] = 0x559902cd
+  更新后: A = 0x15ce1286, B = 0xf368da78, C = 0xdd8835dd, D = 0x185f9a9a
+          E = 0x62063354, F = 0x6a879032, G = 0xc88daa91, H = 0xe84abb78
+
+--- 第 25 轮 ---
+cshift_left(A, 12) ==  0xe128615c
+E ==  0x62063354
+T_t << t ==  25 0x14f50f3b
+  SS1 = ((A <<< 12) + E + T25 <<< 25) <<< 7 = 0x11d1f5ac
+  SS2 = SS1 XOR (A <<< 12) = 0xf0f994f0
+ FFj(A, B, C, j) = 0xd1fc31c6
+  TT1 = FF25(A,B,C) + D + SS2 + W'[25] = 0xc3fd31c2
+  TT2 = GG25(E,F,G) + H + SS1 + W[25] = 0x925738c9
+  更新后: A = 0xc3fd31c2, B = 0x15ce1286, C = 0xd1b4f1e6, D = 0xdd8835dd
+          E = 0x4db58f43, F = 0x62063354, G = 0x8193543c, H = 0xc88daa91
+
+--- 第 26 轮 ---
+cshift_left(A, 12) ==  0xd31c2c3f
+E ==  0x4db58f43
+T_t << t ==  26 0x29ea1e76
+  SS1 = ((A <<< 12) + E + T26 <<< 26) <<< 7 = 0x5decfc25
+  SS2 = SS1 XOR (A <<< 12) = 0x8ef0d01a
+ FFj(A, B, C, j) = 0xc2653c4a
+  TT1 = FF26(A,B,C) + D + SS2 + W'[26] = 0x6243be5e
+  TT2 = GG26(E,F,G) + H + SS1 + W[26] = 0xe680fa32
+  更新后: A = 0x6243be5e, B = 0xc3fd31c2, C = 0x9c250c2b, D = 0xd1b4f1e6
+          E = 0x131152fe, F = 0x4db58f43, G = 0x9aa31031, H = 0x8193543c
+
+--- 第 27 轮 ---
+cshift_left(A, 12) ==  0x3be5e624
+E ==  0x131152fe
+T_t << t ==  27 0x53d43cec
+  SS1 = ((A <<< 12) + E + T27 <<< 27) <<< 7 = 0x65bb0751
+  SS2 = SS1 XOR (A <<< 12) = 0x5e5ee175
+ FFj(A, B, C, j) = 0xe243be8e
+  TT1 = FF27(A,B,C) + D + SS2 + W'[27] = 0xa549beaa
+  TT2 = GG27(E,F,G) + H + SS1 + W[27] = 0x7102ddee
+  更新后: A = 0xa549beaa, B = 0x6243be5e, C = 0xfa638587, D = 0x9c250c2b
+          E = 0xcf65e309, F = 0x131152fe, G = 0x7a1a6dac, H = 0x9aa31031
+
+--- 第 28 轮 ---
+cshift_left(A, 12) ==  0x9beaaa54
+E ==  0xcf65e309
+T_t << t ==  28 0xa7a879d8
+  SS1 = ((A <<< 12) + E + T28 <<< 28) <<< 7 = 0x7c839a89
+  SS2 = SS1 XOR (A <<< 12) = 0xe76930dd
+ FFj(A, B, C, j) = 0xa55cbcc6
+  TT1 = FF28(A,B,C) + D + SS2 + W'[28] = 0xe11eb847
+  TT2 = GG28(E,F,G) + H + SS1 + W[28] = 0xe4d858ef
+  更新后: A = 0xe11eb847, B = 0xa549beaa, C = 0x877cbcc4, D = 0xfa638587
+          E = 0xe5b64e96, F = 0xcf65e309, G = 0x97f0988a, H = 0x7a1a6dac
+
+--- 第 29 轮 ---
+cshift_left(A, 12) ==  0xeb847e11
+E ==  0xe5b64e96
+T_t << t ==  29 0x4f50f3b1
+  SS1 = ((A <<< 12) + E + T29 <<< 29) <<< 7 = 0x45e02c10
+  SS2 = SS1 XOR (A <<< 12) = 0xae645201
+ FFj(A, B, C, j) = 0xf31fbc4f
+  TT1 = FF29(A,B,C) + D + SS2 + W'[29] = 0xff9bac9d
+  TT2 = GG29(E,F,G) + H + SS1 + W[29] = 0xe0d06c0c
+  更新后: A = 0xff9bac9d, B = 0xe11eb847, C = 0x937d554a, D = 0x877cbcc4
+          E = 0x9811b46d, F = 0xe5b64e96, G = 0x184e7b2f, H = 0x97f0988a
+
+--- 第 30 轮 ---
+cshift_left(A, 12) ==  0xbac9dff9
+E ==  0x9811b46d
+T_t << t ==  30 0x9ea1e762
+  SS1 = ((A <<< 12) + E + T30 <<< 30) <<< 7 = 0xbebde478
+  SS2 = SS1 XOR (A <<< 12) = 0x4743b81
+ FFj(A, B, C, j) = 0xbdb0ae93
+  TT1 = FF30(A,B,C) + D + SS2 + W'[30] = 0xa5a4a2b3
+  TT2 = GG30(E,F,G) + H + SS1 + W[30] = 0xfadb52a9
+  更新后: A = 0xa5a4a2b3, B = 0xff9bac9d, C = 0x3d708fc2, D = 0x937d554a
+          E = 0xe92df4ea, F = 0x9811b46d, G = 0x74b72db2, H = 0x184e7b2f
+
+--- 第 31 轮 ---
+cshift_left(A, 12) ==  0x4a2b3a5a
+E ==  0xe92df4ea
+T_t << t ==  31 0x3d43cec5
+  SS1 = ((A <<< 12) + E + T31 <<< 31) <<< 7 = 0x4e7f04b8
+  SS2 = SS1 XOR (A <<< 12) = 0x4543ee2
+ FFj(A, B, C, j) = 0xa5a13afb
+  TT1 = FF31(A,B,C) + D + SS2 + W'[31] = 0x89a13e59
+  TT2 = GG31(E,F,G) + H + SS1 + W[31] = 0xb6326c7a
+  更新后: A = 0x89a13e59, B = 0xa5a4a2b3, C = 0x37593bff, D = 0x3d708fc2
+          E = 0xa1ff572, F = 0xe92df4ea, G = 0xa36cc08d, H = 0x74b72db2
+
+--- 第 32 轮 ---
+cshift_left(A, 12) ==  0x13e5989a
+E ==  0xa1ff572
+T_t << t ==  32 0x7a879d8a
+  SS1 = ((A <<< 12) + E + T32 <<< 0) <<< 7 = 0x4695cb4c
+  SS2 = SS1 XOR (A <<< 12) = 0x557053d6
+ FFj(A, B, C, j) = 0x9213f4b
+  TT1 = FF32(A,B,C) + D + SS2 + W'[32] = 0x3720bd4e
+  TT2 = GG32(E,F,G) + H + SS1 + W[32] = 0x4695d125
+  更新后: A = 0x3720bd4e, B = 0x89a13e59, C = 0x4945674b, D = 0x37593bff
+          E = 0xcf7d1683, F = 0xa1ff572, G = 0xa757496f, H = 0xa36cc08d
+
+--- 第 33 轮 ---
+cshift_left(A, 12) ==  0xbd4e372
+E ==  0xcf7d1683
+T_t << t ==  33 0xf50f3b14
+  SS1 = ((A <<< 12) + E + T33 <<< 1) <<< 7 = 0x309a84e8
+  SS2 = SS1 XOR (A <<< 12) = 0x3b4e679a
+ FFj(A, B, C, j) = 0x166cb91e
+  TT1 = FF33(A,B,C) + D + SS2 + W'[33] = 0x9ccd089c
+  TT2 = GG33(E,F,G) + H + SS1 + W[33] = 0xf62cbaea
+  更新后: A = 0x9ccd089c, B = 0x3720bd4e, C = 0x427cb313, D = 0x4945674b
+          E = 0xda8c835f, F = 0xcf7d1683, G = 0xab9050ff, H = 0xa757496f
+
+--- 第 34 轮 ---
+cshift_left(A, 12) ==  0xd089c9cc
+E ==  0xda8c835f
+T_t << t ==  34 0xea1e7629
+  SS1 = ((A <<< 12) + E + T34 <<< 2) <<< 7 = 0x9a61aa4a
+  SS2 = SS1 XOR (A <<< 12) = 0x4ae86386
+ FFj(A, B, C, j) = 0xc5e81c4c
+  TT1 = FF34(A,B,C) + D + SS2 + W'[34] = 0xc7a0744d
+  TT2 = GG34(E,F,G) + H + SS1 + W[34] = 0x3232af1a
+  更新后: A = 0xc7a0744d, B = 0x9ccd089c, C = 0x417a9c6e, D = 0x427cb313
+          E = 0x958ff1b, F = 0xda8c835f, G = 0xb41e7be8, H = 0xab9050ff
+
+--- 第 35 轮 ---
+cshift_left(A, 12) ==  0x744dc7a
+E ==  0x958ff1b
+T_t << t ==  35 0xd43cec53
+  SS1 = ((A <<< 12) + E + T35 <<< 3) <<< 7 = 0x6d63f472
+  SS2 = SS1 XOR (A <<< 12) = 0x6a272808
+ FFj(A, B, C, j) = 0xdb11716d
+  TT1 = FF35(A,B,C) + D + SS2 + W'[35] = 0xd955c3ed
+  TT2 = GG35(E,F,G) + H + SS1 + W[35] = 0x5bd29ded
+  更新后: A = 0xd955c3ed, B = 0xc7a0744d, C = 0x9a113939, D = 0x417a9c6e
+          E = 0xc533f0ff, F = 0x958ff1b, G = 0x1afed464, H = 0xb41e7be8
+
+--- 第 36 轮 ---
+cshift_left(A, 12) ==  0x5c3edd95
+E ==  0xc533f0ff
+T_t << t ==  36 0xa879d8a7
+  SS1 = ((A <<< 12) + E + T36 <<< 4) <<< 7 = 0xf6539de4
+  SS2 = SS1 XOR (A <<< 12) = 0xaa6d4071
+ FFj(A, B, C, j) = 0xc140d3af
+  TT1 = FF36(A,B,C) + D + SS2 + W'[36] = 0xe142d72b
+  TT2 = GG36(E,F,G) + H + SS1 + W[36] = 0xe5938b6a
+  更新后: A = 0xe142d72b, B = 0xd955c3ed, C = 0x40e89b8f, D = 0x9a113939
+          E = 0xd4509586, F = 0xc533f0ff, G = 0xf8d84ac7, H = 0x1afed464
+
+--- 第 37 轮 ---
+cshift_left(A, 12) ==  0x2d72be14
+E ==  0xd4509586
+T_t << t ==  37 0x50f3b14f
+  SS1 = ((A <<< 12) + E + T37 <<< 5) <<< 7 = 0x5b8274a9
+  SS2 = SS1 XOR (A <<< 12) = 0x76f0cabd
+ FFj(A, B, C, j) = 0xe307d7ba
+  TT1 = FF37(A,B,C) + D + SS2 + W'[37] = 0xe7250598
+  TT2 = GG37(E,F,G) + H + SS1 + W[37] = 0x3c1c6193
+  更新后: A = 0xe7250598, B = 0xe142d72b, C = 0xab87dbb2, D = 0x40e89b8f
+          E = 0xc7f93fd3, F = 0xd4509586, G = 0x87fe299f, H = 0xf8d84ac7
+
+--- 第 38 轮 ---
+cshift_left(A, 12) ==  0x50598e72
+E ==  0xc7f93fd3
+T_t << t ==  38 0xa1e7629e
+  SS1 = ((A <<< 12) + E + T38 <<< 6) <<< 7 = 0x1d1871dd
+  SS2 = SS1 XOR (A <<< 12) = 0x4d41ffaf
+ FFj(A, B, C, j) = 0xa7274588
+  TT1 = FF38(A,B,C) + D + SS2 + W'[38] = 0x2f13c4ad
+  TT2 = GG38(E,F,G) + H + SS1 + W[38] = 0xf29f6b12
+  更新后: A = 0x2f13c4ad, B = 0xe7250598, C = 0x85ae57c2, D = 0xab87dbb2
+          E = 0x1a6cabc9, F = 0xc7f93fd3, G = 0xac36a284, H = 0x87fe299f
+
+--- 第 39 轮 ---
+cshift_left(A, 12) ==  0x3c4ad2f1
+E ==  0x1a6cabc9
+T_t << t ==  39 0x43cec53d
+  SS1 = ((A <<< 12) + E + T39 <<< 7) <<< 7 = 0x4321fbcd
+  SS2 = SS1 XOR (A <<< 12) = 0x7f6b293c
+ FFj(A, B, C, j) = 0xb1361ed
+  TT1 = FF39(A,B,C) + D + SS2 + W'[39] = 0x19f363f9
+  TT2 = GG39(E,F,G) + H + SS1 + W[39] = 0x51a06938
+  更新后: A = 0x19f363f9, B = 0x2f13c4ad, C = 0x4a0b31ce, D = 0x85ae57c2
+          E = 0xc302badb, F = 0x1a6cabc9, G = 0xfe9e3fc9, H = 0xac36a284
+
+--- 第 40 轮 ---
+cshift_left(A, 12) ==  0x363f919f
+E ==  0xc302badb
+T_t << t ==  40 0x879d8a7a
+  SS1 = ((A <<< 12) + E + T40 <<< 8) <<< 7 = 0x6feb7a40
+  SS2 = SS1 XOR (A <<< 12) = 0x59d4ebdf
+ FFj(A, B, C, j) = 0x15e15bfa
+  TT1 = FF40(A,B,C) + D + SS2 + W'[40] = 0x55e1dde2
+  TT2 = GG40(E,F,G) + H + SS1 + W[40] = 0x5fccc1e9
+  更新后: A = 0x55e1dde2, B = 0x19f363f9, C = 0x27895a5e, D = 0x4a0b31ce
+          E = 0x459daccf, F = 0xc302badb, G = 0x5e48d365, H = 0xfe9e3fc9
+
+--- 第 41 轮 ---
+cshift_left(A, 12) ==  0x1dde255e
+E ==  0x459daccf
+T_t << t ==  41 0xf3b14f5
+  SS1 = ((A <<< 12) + E + T41 <<< 9) <<< 7 = 0x5b739139
+  SS2 = SS1 XOR (A <<< 12) = 0x46adb467
+ FFj(A, B, C, j) = 0xd4e5ffe3
+  TT1 = FF41(A,B,C) + D + SS2 + W'[41] = 0xd4f4efe3
+  TT2 = GG41(E,F,G) + H + SS1 + W[41] = 0x8332dd39
+  更新后: A = 0xd4f4efe3, B = 0x55e1dde2, C = 0xe6c7f233, D = 0x27895a5e
+          E = 0x5cfba85a, F = 0x459daccf, G = 0xd6de1815, H = 0x5e48d365
+
+--- 第 42 轮 ---
+cshift_left(A, 12) ==  0x4efe3d4f
+E ==  0x5cfba85a
+T_t << t ==  42 0x1e7629ea
+  SS1 = ((A <<< 12) + E + T42 <<< 10) <<< 7 = 0x3807c9e5
+  SS2 = SS1 XOR (A <<< 12) = 0x76f9f4aa
+ FFj(A, B, C, j) = 0xc0fcece3
+  TT1 = FF42(A,B,C) + D + SS2 + W'[42] = 0x48dcbc62
+  TT2 = GG42(E,F,G) + H + SS1 + W[42] = 0x2a81eee
+  更新后: A = 0x48dcbc62, B = 0xd4f4efe3, C = 0xc3bbc4ab, D = 0xe6c7f233
+          E = 0x6f49c7bb, F = 0x5cfba85a, G = 0x667a2ced, H = 0xd6de1815
+
+--- 第 43 轮 ---
+cshift_left(A, 12) ==  0xcbc6248d
+E ==  0x6f49c7bb
+T_t << t ==  43 0x3cec53d4
+  SS1 = ((A <<< 12) + E + T43 <<< 11) <<< 7 = 0xfe200e3b
+  SS2 = SS1 XOR (A <<< 12) = 0x35e62ab6
+ FFj(A, B, C, j) = 0xc8dfbca0
+  TT1 = FF43(A,B,C) + D + SS2 + W'[43] = 0x8237b8a0
+  TT2 = GG43(E,F,G) + H + SS1 + W[43] = 0xc958d032
+  更新后: A = 0x8237b8a0, B = 0x48dcbc62, C = 0xe9dfc7a9, D = 0xc3bbc4ab
+          E = 0xd89d2711, F = 0x6f49c7bb, G = 0x42d2e7dd, H = 0x667a2ced
+
+--- 第 44 轮 ---
+cshift_left(A, 12) ==  0x7b8a0823
+E ==  0xd89d2711
+T_t << t ==  44 0x79d8a7a8
+  SS1 = ((A <<< 12) + E + T44 <<< 12) <<< 7 = 0xffeb6e66
+  SS2 = SS1 XOR (A <<< 12) = 0x84616645
+ FFj(A, B, C, j) = 0x9878d8b1
+  TT1 = FF44(A,B,C) + D + SS2 + W'[44] = 0xd8685939
+  TT2 = GG44(E,F,G) + H + SS1 + W[44] = 0x1ef83038
+  更新后: A = 0xd8685939, B = 0x8237b8a0, C = 0xb978c491, D = 0xe9dfc7a9
+          E = 0x8ee87df5, F = 0xd89d2711, G = 0x3ddb7a4e, H = 0x42d2e7dd
+
+--- 第 45 轮 ---
+cshift_left(A, 12) ==  0x85939d86
+E ==  0x8ee87df5
+T_t << t ==  45 0xf3b14f50
+  SS1 = ((A <<< 12) + E + T45 <<< 13) <<< 7 = 0x16b56584
+  SS2 = SS1 XOR (A <<< 12) = 0x9326f802
+ FFj(A, B, C, j) = 0xda694904
+  TT1 = FF45(A,B,C) + D + SS2 + W'[45] = 0xd2090a86
+  TT2 = GG45(E,F,G) + H + SS1 + W[45] = 0xf6de3274
+  更新后: A = 0xd2090a86, B = 0xd8685939, C = 0x6f714104, D = 0xb978c491
+          E = 0x2e533625, F = 0x8ee87df5, G = 0x388ec4e9, H = 0x3ddb7a4e
+
+--- 第 46 轮 ---
+cshift_left(A, 12) ==  0x90a86d20
+E ==  0x2e533625
+T_t << t ==  46 0xe7629ea1
+  SS1 = ((A <<< 12) + E + T46 <<< 14) <<< 7 = 0x2f20f353
+  SS2 = SS1 XOR (A <<< 12) = 0xbf889e73
+ FFj(A, B, C, j) = 0xd01072b2
+  TT1 = FF46(A,B,C) + D + SS2 + W'[46] = 0xe51076b3
+  TT2 = GG46(E,F,G) + H + SS1 + W[46] = 0xfc9406b0
+  更新后: A = 0xe51076b3, B = 0xd2090a86, C = 0xd0b273b0, D = 0x6f714104
+          E = 0xd9f89e61, F = 0x2e533625, G = 0xefac7743, H = 0x388ec4e9
+
+--- 第 47 轮 ---
+cshift_left(A, 12) ==  0x76b3e51
+E ==  0xd9f89e61
+T_t << t ==  47 0xcec53d43
+  SS1 = ((A <<< 12) + E + T47 <<< 15) <<< 7 = 0x148cfad8
+  SS2 = SS1 XOR (A <<< 12) = 0x13e7c489
+ FFj(A, B, C, j) = 0x47153eb0
+  TT1 = FF47(A,B,C) + D + SS2 + W'[47] = 0x47c5be50
+  TT2 = GG47(E,F,G) + H + SS1 + W[47] = 0x7ec3e634
+  更新后: A = 0x47c5be50, B = 0xe51076b3, C = 0x12150da4, D = 0xd0b273b0
+          E = 0x3567734e, F = 0xd9f89e61, G = 0xb1297299, H = 0xefac7743
+
+--- 第 48 轮 ---
+cshift_left(A, 12) ==  0x5be5047c
+E ==  0x3567734e
+T_t << t ==  48 0x9d8a7a87
+  SS1 = ((A <<< 12) + E + T48 <<< 16) <<< 7 = 0x6b792897
+  SS2 = SS1 XOR (A <<< 12) = 0x309c2ceb
+ FFj(A, B, C, j) = 0x23cdbfc8
+  TT1 = FF48(A,B,C) + D + SS2 + W'[48] = 0xabddbdc8
+  TT2 = GG48(E,F,G) + H + SS1 + W[48] = 0x95bb6f4c
+  更新后: A = 0xabddbdc8, B = 0x47c5be50, C = 0x20ed67ca, D = 0x12150da4
+          E = 0x3dfcdd11, F = 0x3567734e, G = 0xf30ecfc4, H = 0xb1297299
+
+--- 第 49 轮 ---
+cshift_left(A, 12) ==  0xdbdc8abd
+E ==  0x3dfcdd11
+T_t << t ==  49 0x3b14f50f
+  SS1 = ((A <<< 12) + E + T49 <<< 17) <<< 7 = 0x772e6eaa
+  SS2 = SS1 XOR (A <<< 12) = 0xacf2e417
+ FFj(A, B, C, j) = 0xab7ca08b
+  TT1 = FF49(A,B,C) + D + SS2 + W'[49] = 0xbd708003
+  TT2 = GG49(E,F,G) + H + SS1 + W[49] = 0x7ef204d9
+  更新后: A = 0xbd708003, B = 0xabddbdc8, C = 0x8b7ca08f, D = 0x20ed67ca
+          E = 0x93494bc0, F = 0x3dfcdd11, G = 0x9a71ab3b, H = 0xf30ecfc4
+
+--- 第 50 轮 ---
+cshift_left(A, 12) ==  0x8003bd7
+E ==  0x93494bc0
+T_t << t ==  50 0x7629ea1e
+  SS1 = ((A <<< 12) + E + T50 <<< 18) <<< 7 = 0xb9b8da88
+  SS2 = SS1 XOR (A <<< 12) = 0xb1b8e15f
+ FFj(A, B, C, j) = 0xbd729153
+  TT1 = FF50(A,B,C) + D + SS2 + W'[50] = 0x15e2f5d3
+  TT2 = GG50(E,F,G) + H + SS1 + W[50] = 0xa7b00210
+  更新后: A = 0x15e2f5d3, B = 0xbd708003, C = 0xbb7b9157, D = 0x8b7ca08f
+          E = 0xc3956c3f, F = 0x93494bc0, G = 0xe889efe6, H = 0x9a71ab3b
+
+--- 第 51 轮 ---
+cshift_left(A, 12) ==  0x2f5d315e
+E ==  0xc3956c3f
+T_t << t ==  51 0xec53d43c
+  SS1 = ((A <<< 12) + E + T51 <<< 19) <<< 7 = 0xa338ecef
+  SS2 = SS1 XOR (A <<< 12) = 0x8c65ddb1
+ FFj(A, B, C, j) = 0x118265d2
+  TT1 = FF51(A,B,C) + D + SS2 + W'[51] = 0x13826486
+  TT2 = GG51(E,F,G) + H + SS1 + W[51] = 0xdfc44d2b
+  更新后: A = 0x13826486, B = 0x15e2f5d3, C = 0xe100077a, D = 0xbb7b9157
+          E = 0xcd09a51c, F = 0xc3956c3f, G = 0x5e049a4a, H = 0xe889efe6
+
+--- 第 52 轮 ---
+cshift_left(A, 12) ==  0x26486138
+E ==  0xcd09a51c
+T_t << t ==  52 0xd8a7a879
+  SS1 = ((A <<< 12) + E + T52 <<< 20) <<< 7 = 0xfcd766e5
+  SS2 = SS1 XOR (A <<< 12) = 0xda9f07dd
+ FFj(A, B, C, j) = 0x4382e42f
+  TT1 = FF52(A,B,C) + D + SS2 + W'[52] = 0x4a00ed2f
+  TT2 = GG52(E,F,G) + H + SS1 + W[52] = 0x82baf805
+  更新后: A = 0x4a00ed2f, B = 0x13826486, C = 0xc5eba62b, D = 0xe100077a
+          E = 0x741f675, F = 0xcd09a51c, G = 0x61fe1cab, H = 0x5e049a4a
+
+--- 第 53 轮 ---
+cshift_left(A, 12) ==  0xed2f4a0
+E ==  0x741f675
+T_t << t ==  53 0xb14f50f3
+  SS1 = ((A <<< 12) + E + T53 <<< 21) <<< 7 = 0xb21e0463
+  SS2 = SS1 XOR (A <<< 12) = 0xbcccf0c3
+ FFj(A, B, C, j) = 0x44412c27
+  TT1 = FF53(A,B,C) + D + SS2 + W'[53] = 0xf4412e82
+  TT2 = GG53(E,F,G) + H + SS1 + W[53] = 0xfb8b4c9d
+  更新后: A = 0xf4412e82, B = 0x4a00ed2f, C = 0x4c90c27, D = 0xc5eba62b
+          E = 0x7429807c, F = 0x741f675, G = 0x28e6684d, H = 0x61fe1cab
+
+--- 第 54 轮 ---
+cshift_left(A, 12) ==  0x12e82f44
+E ==  0x7429807c
+T_t << t ==  54 0x629ea1e7
+  SS1 = ((A <<< 12) + E + T54 <<< 22) <<< 7 = 0xd828d3f4
+  SS2 = SS1 XOR (A <<< 12) = 0xcac0fcb0
+ FFj(A, B, C, j) = 0x54d93e96
+  TT1 = FF54(A,B,C) + D + SS2 + W'[54] = 0x549db4b7
+  TT2 = GG54(E,F,G) + H + SS1 + W[54] = 0xbd9e3baa
+  更新后: A = 0x549db4b7, B = 0xf4412e82, C = 0x1da5e94, D = 0x4c90c27
+          E = 0xf6bc15ed, F = 0x7429807c, G = 0xb3a83a0f, H = 0x28e6684d
+
+--- 第 55 轮 ---
+cshift_left(A, 12) ==  0xdb4b7549
+E ==  0xf6bc15ed
+T_t << t ==  55 0xc53d43ce
+  SS1 = ((A <<< 12) + E + T55 <<< 23) <<< 7 = 0xa267824b
+  SS2 = SS1 XOR (A <<< 12) = 0x792cf702
+ FFj(A, B, C, j) = 0x29d95a5
+  TT1 = FF55(A,B,C) + D + SS2 + W'[55] = 0x22a79585
+  TT2 = GG55(E,F,G) + H + SS1 + W[55] = 0x998d2b8
+  更新后: A = 0x22a79585, B = 0x549db4b7, C = 0x825d05e8, D = 0x1da5e94
+          E = 0x9d4db19a, F = 0xf6bc15ed, G = 0x3e3a14c, H = 0xb3a83a0f
+
+--- 第 56 轮 ---
+cshift_left(A, 12) ==  0x7958522a
+E ==  0x9d4db19a
+T_t << t ==  56 0x8a7a879d
+  SS1 = ((A <<< 12) + E + T56 <<< 24) <<< 7 = 0x9045b0d0
+  SS2 = SS1 XOR (A <<< 12) = 0xe91de2fa
+ FFj(A, B, C, j) = 0x32255fa9
+  TT1 = FF56(A,B,C) + D + SS2 + W'[56] = 0x30245b78
+  TT2 = GG56(E,F,G) + H + SS1 + W[56] = 0x42d389a0
+  更新后: A = 0x30245b78, B = 0x22a79585, C = 0x3b696ea9, D = 0x825d05e8
+          E = 0xf6804c82, F = 0x9d4db19a, G = 0xaf6fb5e0, H = 0x3e3a14c
+
+--- 第 57 轮 ---
+cshift_left(A, 12) ==  0x45b78302
+E ==  0xf6804c82
+T_t << t ==  57 0x14f50f3b
+  SS1 = ((A <<< 12) + E + T57 <<< 25) <<< 7 = 0x966f5fa8
+  SS2 = SS1 XOR (A <<< 12) = 0xd3d8dcaa
+ FFj(A, B, C, j) = 0x65281b4d
+  TT1 = FF57(A,B,C) + D + SS2 + W'[57] = 0x6598314f
+  TT2 = GG57(E,F,G) + H + SS1 + W[57] = 0xcf1b061a
+  更新后: A = 0x6598314f, B = 0x30245b78, C = 0x4f2b0a45, D = 0x3b696ea9
+          E = 0xf522adb2, F = 0xf6804c82, G = 0x8cd4ea6d, H = 0xaf6fb5e0
+
+--- 第 58 轮 ---
+cshift_left(A, 12) ==  0x8314f659
+E ==  0xf522adb2
+T_t << t ==  58 0x29ea1e76
+  SS1 = ((A <<< 12) + E + T58 <<< 26) <<< 7 = 0x10e140d1
+  SS2 = SS1 XOR (A <<< 12) = 0x93f5b688
+ FFj(A, B, C, j) = 0x41963169
+  TT1 = FF58(A,B,C) + D + SS2 + W'[58] = 0xc3d629a9
+  TT2 = GG58(E,F,G) + H + SS1 + W[58] = 0xc625cca3
+  更新后: A = 0xc3d629a9, B = 0x6598314f, C = 0x48b6f060, D = 0x4f2b0a45
+          E = 0x14fb0764, F = 0xf522adb2, G = 0x6417b402, H = 0x8cd4ea6d
+
+--- 第 59 轮 ---
+cshift_left(A, 12) ==  0x629a9c3d
+E ==  0x14fb0764
+T_t << t ==  59 0x53d43cec
+  SS1 = ((A <<< 12) + E + T59 <<< 27) <<< 7 = 0xb4f046e5
+  SS2 = SS1 XOR (A <<< 12) = 0xd66adad8
+ FFj(A, B, C, j) = 0xd1f2aaeb
+  TT1 = FF59(A,B,C) + D + SS2 + W'[59] = 0xddb0a26a
+  TT2 = GG59(E,F,G) + H + SS1 + W[59] = 0x3ce6d4e8
+  更新后: A = 0xddb0a26a, B = 0xc3d629a9, C = 0x30629ecb, D = 0x48b6f060
+          E = 0x589f7d5c, F = 0x14fb0764, G = 0x6d97a915, H = 0x6417b402
+
+--- 第 60 轮 ---
+cshift_left(A, 12) ==  0xa26addb
+E ==  0x589f7d5c
+T_t << t ==  60 0xa7a879d8
+  SS1 = ((A <<< 12) + E + T60 <<< 28) <<< 7 = 0x37528785
+  SS2 = SS1 XOR (A <<< 12) = 0x3d742a5e
+ FFj(A, B, C, j) = 0xfd134363
+  TT1 = FF60(A,B,C) + D + SS2 + W'[60] = 0x71034d71
+  TT2 = GG60(E,F,G) + H + SS1 + W[60] = 0xfbbec97c
+  更新后: A = 0x71034d71, B = 0xddb0a26a, C = 0xac535387, D = 0x30629ecb
+          E = 0x14d5c7f6, F = 0x589f7d5c, G = 0x3b20a7d8, H = 0x6d97a915
+
+--- 第 61 轮 ---
+cshift_left(A, 12) ==  0x34d71710
+E ==  0x14d5c7f6
+T_t << t ==  61 0x4f50f3b1
+  SS1 = ((A <<< 12) + E + T61 <<< 29) <<< 7 = 0x7ee95bcc
+  SS2 = SS1 XOR (A <<< 12) = 0x4a3e4cdc
+ FFj(A, B, C, j) = 0x71434d7b
+  TT1 = FF61(A,B,C) + D + SS2 + W'[61] = 0x5e636b4b
+  TT2 = GG61(E,F,G) + H + SS1 + W[61] = 0x729b268d
+  更新后: A = 0x5e636b4b, B = 0x71034d71, C = 0x6144d5bb, D = 0xac535387
+          E = 0x9ccd95e, F = 0x14d5c7f6, G = 0xeae2c4fb, H = 0x3b20a7d8
+
+--- 第 62 轮 ---
+cshift_left(A, 12) ==  0x36b4b5e6
+E ==  0x9ccd95e
+T_t << t ==  62 0x9ea1e762
+  SS1 = ((A <<< 12) + E + T62 <<< 30) <<< 7 = 0x91bb536f
+  SS2 = SS1 XOR (A <<< 12) = 0xa70fe689
+ FFj(A, B, C, j) = 0xefa6b62
+  TT1 = FF62(A,B,C) + D + SS2 + W'[62] = 0x2bfa5f60
+  TT2 = GG62(E,F,G) + H + SS1 + W[62] = 0x36112f46
+  更新后: A = 0x2bfa5f60, B = 0x5e636b4b, C = 0x69ae2e2, D = 0x6144d5bb
+          E = 0x4ac3cf08, F = 0x9ccd95e, G = 0x3fb0a6ae, H = 0xeae2c4fb
+
+--- 第 63 轮 ---
+cshift_left(A, 12) ==  0xa5f602bf
+E ==  0x4ac3cf08
+T_t << t ==  63 0x3d43cec5
+  SS1 = ((A <<< 12) + E + T63 <<< 31) <<< 7 = 0xfed04616
+  SS2 = SS1 XOR (A <<< 12) = 0x5b2644a9
+ FFj(A, B, C, j) = 0x7d6d6b8
+  TT1 = FF63(A,B,C) + D + SS2 + W'[63] = 0x1547e69b
+  TT2 = GG63(E,F,G) + H + SS1 + W[63] = 0x18225a4f
+  更新后: A = 0x1547e69b, B = 0x2bfa5f60, C = 0xc6d696bc, D = 0x69ae2e2
+          E = 0xe808f43b, F = 0x4ac3cf08, G = 0xcaf04e66, H = 0x3fb0a6ae
+0x3fb0a6ae caf04e66 4ac3cf08 e808f43b 069ae2e2 c6d696bc 2bfa5f60 1547e69b
+分组 1 处理完成后状态向量:
+  V = ['0x66c7f0f4', '0x62eeedd9', '0xd1f2d46b', '0xdc10e4e2', '0x4167c487', '0x5cf2f7a2', '0x297da02b', '0x8f4ba8e0']
+0x8f4ba8e0297da02b5cf2f7a24167c487dc10e4e2d1f2d46b62eeedd966c7f0f4
+=== 最终结果 ===
+SM3('abc') = 66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0
+0x8f4ba8e0 297da02b 5cf2f7a2 4167c487 dc10e4e2 d1f2d46b 62eeedd9 66c7f0f4
+预期结果: 66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0
+计算结果: 66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0
+结果匹配: True

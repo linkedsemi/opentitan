@@ -1,0 +1,2 @@
+
+util/otbn_build.py -o ls_otbn_rsa4096 -a -v -n rsa4096 ls_otbn_rsa4096/src/run_rsa_modexp.s ls_otbn_rsa4096/src/modexp.s ls_otbn_rsa4096/src/montmul.s

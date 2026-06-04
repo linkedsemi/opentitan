@@ -1,0 +1,115 @@
+
+Execution time
+--------------
+OTBN executed 25859 instructions in 26605 cycles.
+The execution stalled for 746 cycles (2.9 percent).
+The execution would take 0.27 ms @ 100 MHz.
+
+
+Instruction frequencies
+-----------------------
+instruction      count
+-------------  -------
+bn.rshi           8359
+bn.and            7512
+bn.or             3069
+bn.xor            1804
+bn.add            1536
+bn.not             913
+addi               863
+bn.mov             384
+bn.sid             277
+lui                234
+bn.lid             199
+sub                192
+srli               192
+beq                192
+loopi               57
+bne                 48
+jal                 10
+jalr                10
+bn.movr              6
+loop                 1
+ecall                1
+
+
+Basic block statistics
+----------------------
+
+Number of instructions within a basic block
+
+  # of instr.    frequency
+-------------  -----------
+            1            2
+            2           24
+            3           27
+            4           22
+            6           27
+            8            9
+            9            5
+           11           51
+           20            1
+           27          168
+           28           21
+           30          147
+           31           18
+           36            3
+           44            3
+           64           48
+           79          144
+
+
+Number of instructions within an extended basic block
+
+  # of instr.    frequency
+-------------  -----------
+            2            1
+           11           48
+           91           42
+           95            6
+           96            3
+          106          126
+          110           15
+         1876            2
+         1891            1
+
+Function call statistics
+------------------------
+Function 0x14 (sm3)
+  is called from the following functions
+    * 1 times by function 0x0 (_imem_start)
+  from the following call sites
+    * 1 times from 0xc (_imem_start+0xc)
+  calls
+    no other function (leaf function).
+
+Function 0x9c (bswap32_w23)
+  is called from the following functions
+    * 6 times by function 0x10 (_imem_start+0x10)
+  from the following call sites
+    * 3 times from 0x60 (sm3_T+0x40)
+    * 3 times from 0x6c (sm3_T+0x4c)
+  calls
+    no other function (leaf function).
+
+Function 0xbc (sm3_process_block)
+  is called from the following functions
+    * 3 times by function 0x10 (_imem_start+0x10)
+  from the following call sites
+    * 3 times from 0x74 (sm3_T+0x54)
+  calls
+    no other function (leaf function).
+
+
+Of a total of 10 function calls, there were
+  4 function calls to a function with only one call site (call/ret can be replaced with static jumps)
+  6 leaf function calls (no function prologue/epilogue needed)
+Overall, 0 of 10 (0.00 percent) calls need full function call semantics.
+
+
+Loop statistics
+---------------
+Loops: 58
+Loop body length (instructions): min: 4, max: 121, avg: 68.14
+Number of iterations: min: 3, max: 9, avg: 7.91
+
