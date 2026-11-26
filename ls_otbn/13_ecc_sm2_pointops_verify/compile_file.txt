@@ -1,0 +1,3 @@
+src/main.s
+src/sm2_base.s
+src/sm2_double_scalar.s

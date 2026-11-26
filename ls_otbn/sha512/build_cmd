@@ -1,0 +1,11 @@
+# 编译（生成 sha512_run.elf / sha512_run.rv32embed.o / sha512_run.rv32embed.a）
+util/otbn_build.py -o ls_otbn/sha512 -a -v -n sha512_run ls_otbn/sha512/run_sha512.s ls_otbn/sha512/sha512.s
+
+# 仿真（导出 DMEM / 寄存器 / 状态）
+hw/ip/otbn/dv/otbnsim/standalone.py ls_otbn/sha512/sha512_run.elf --dump-stats ls_otbn/sha512/out_state --dump-regs ls_otbn/sha512/out_regs --dump-dmem ls_otbn/sha512/out_dmem -v > ls_otbn/sha512/process.txt
+
+# 反汇编
+hw/ip/otbn/util/otbn_objdump.py ls_otbn/sha512/sha512_run.rv32embed.a > ls_otbn/sha512/sha512_run.asm -g -e -t -G -s -S -x -D -r
+
+# Python 黄金参考测试
+python3 ls_otbn/sha512/sha512_test.py

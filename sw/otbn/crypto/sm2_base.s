@@ -19,7 +19,7 @@
 .globl valid_point
 /* Exposed only for testing or SCA purposes. */
 .globl mod_inv
-
+.globl p256_reduce
 .text
 
 /**
@@ -815,7 +815,7 @@ scalar_mult_int:
        w0,w1 <= [w0, w1] << 192 = k0 << 192
        w2,w3 <= [w2, w3] << 192 = k1 << 192 */
   bn.rshi   w1, w1, w0 >> 64
-  bn.rshi   w0, w0, w31 >> 64
+  bn.rshi   w0, w0, w31 >> 64   
   bn.rshi   w3, w3, w2 >> 64
   bn.rshi   w2, w2, w31 >> 64
 

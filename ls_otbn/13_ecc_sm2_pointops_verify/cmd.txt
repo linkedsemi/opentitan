@@ -1,0 +1,13 @@
+# 编译
+python3 util/otbn_build.py -o ls_otbn/13_ecc_sm2_pointops_verify/ -a -v -n sm2_pointops \
+  ls_otbn/13_ecc_sm2_pointops_verify/src/main.s \
+  ls_otbn/13_ecc_sm2_pointops_verify/src/sm2_base.s \
+  ls_otbn/13_ecc_sm2_pointops_verify/src/sm2_double_scalar.s
+
+# 仿真
+hw/ip/otbn/dv/otbnsim/standalone.py ls_otbn/13_ecc_sm2_pointops_verify/sm2_pointops.elf \
+  --dump-dmem ls_otbn/13_ecc_sm2_pointops_verify/out_dmem \
+  --dump-regs ls_otbn/13_ecc_sm2_pointops_verify/out_regs
+
+# 测试
+python3 ls_otbn/13_ecc_sm2_pointops_verify/test_contract_vectors.py --curve sm2

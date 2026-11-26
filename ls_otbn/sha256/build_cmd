@@ -1,0 +1,11 @@
+# 编译（生成 sha256_run.elf / sha256_run.rv32embed.o / sha256_run.rv32embed.a）
+python3 util/otbn_build.py -o ls_otbn/sha256 -a -v -n sha256_run ls_otbn/sha256/run_sha256.s ls_otbn/sha256/sha256.s
+
+# 仿真（导出 DMEM / 寄存器 / 状态）
+hw/ip/otbn/dv/otbnsim/standalone.py ls_otbn/sha256/sha256_run.elf --dump-stats ls_otbn/sha256/out_state --dump-regs ls_otbn/sha256/out_regs --dump-dmem ls_otbn/sha256/out_dmem -v > ls_otbn/sha256/process.txt
+
+# 反汇编
+hw/ip/otbn/util/otbn_objdump.py ls_otbn/sha256/sha256_run.rv32embed.a > ls_otbn/sha256/sha256_run.asm -g -e -t -G -s -S -x -D -r
+
+# Python 黄金参考测试
+python3 ls_otbn/sha256/sha256_test.py

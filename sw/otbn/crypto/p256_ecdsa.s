@@ -213,6 +213,14 @@ secret_key_from_seed:
 
   ret
 
+.data
+/* random seed */
+.globl random_seed0
+.balign 32
+random_seed0:
+  .zero 32
+
+
 .bss
 
 /* Operation mode. */

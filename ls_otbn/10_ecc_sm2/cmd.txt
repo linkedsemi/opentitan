@@ -1,0 +1,12 @@
+# 编译
+python3 util/otbn_build.py -o ls_otbn/10_ecc_sm2/ -a -v -n ecc_sm2 \
+  ls_otbn/10_ecc_sm2/src/main.s ls_otbn/10_ecc_sm2/src/sm2_base.s
+
+# 仿真
+hw/ip/otbn/dv/otbnsim/standalone.py ls_otbn/10_ecc_sm2/ecc_sm2.elf --dump-dmem ls_otbn/10_ecc_sm2/out_dmem --dump-regs ls_otbn/10_ecc_sm2/out_regs
+
+# 反汇编
+hw/ip/otbn/util/otbn_objdump.py ls_otbn/10_ecc_sm2/ecc_sm2.rv32embed.o > ls_otbn/10_ecc_sm2/ecc_sm2.asm -g -e -t -G -s -S -x -D -r
+
+# 测试
+python3 ls_otbn/10_ecc_sm2/test_ecc_sm2.py

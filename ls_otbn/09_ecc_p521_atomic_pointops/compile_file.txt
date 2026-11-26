@@ -1,0 +1,3 @@
+src/main.s
+src/p521_base.s
+src/p521_point.s

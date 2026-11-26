@@ -1,0 +1,8 @@
+# 编译
+util/otbn_build.py -o 09_ecc_p521_atomic/ -a -v -n start 09_ecc_p521_atomic/src/*.s
+
+# 仿真
+hw/ip/otbn/dv/otbnsim/standalone.py 09_ecc_p521_atomic/09_ecc_p521_atomic.elf --dump-dmem 09_ecc_p521_atomic/out_dmem --dump-regs 09_ecc_p521_atomic/out_regs
+
+# 反汇编
+hw/ip/otbn/util/otbn_objdump.py 09_ecc_p521_atomic/09_ecc_p521_atomic.rv32embed.o > 09_ecc_p521_atomic/09_ecc_p521_atomic.asm -g -e -t -G -s -S -x -D -r

@@ -1,0 +1,8 @@
+src/gcd.s
+src/lcm.s
+src/mul.s
+src/div.s
+src/montmul.s
+src/primality.s
+src/rsa_keygen.s
+src/main.s

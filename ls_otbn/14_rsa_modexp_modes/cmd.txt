@@ -1,0 +1,23 @@
+# 编译（先按 CLAUDE.md 导出 RV32_TOOL_* 环境变量）
+python3 util/otbn_build.py -o ls_otbn/14_rsa_modexp_modes/ -a -v -n rsa_modexp_modes \
+  ls_otbn/14_rsa_modexp_modes/src/run_rsa_modexp.s \
+  ls_otbn/14_rsa_modexp_modes/src/modexp.s \
+  ls_otbn/14_rsa_modexp_modes/src/montmul.s
+
+# 仿真（单次运行）
+python3 hw/ip/otbn/dv/otbnsim/standalone.py \
+  ls_otbn/14_rsa_modexp_modes/rsa_modexp_modes.elf \
+  --dump-dmem ls_otbn/14_rsa_modexp_modes/out_dmem \
+  --dump-regs ls_otbn/14_rsa_modexp_modes/out_regs
+
+# 反汇编
+python3 hw/ip/otbn/util/otbn_objdump.py \
+  ls_otbn/14_rsa_modexp_modes/rsa_modexp_modes.rv32embed.o \
+  -g -e -t -G -s -S -x -D -r \
+  > ls_otbn/14_rsa_modexp_modes/rsa_modexp_modes.asm
+
+# 测试：8 组固定向量（128/192/256 B）+ 未知 mode
+python3 ls_otbn/14_rsa_modexp_modes/test_rsa_modexp_modes.py
+
+# 测试：额外跑 384/512 B 档回归（ISS 下各需数十分钟/小时级）
+python3 ls_otbn/14_rsa_modexp_modes/test_rsa_modexp_modes.py --with-legacy

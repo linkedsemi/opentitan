@@ -11,16 +11,21 @@ __pycache__
 
 # fusesoc result
 build/
-
+a_p256/
+a_sm2
 # build directories with special suffixes
 build*/
-
+tools/
+tools2/
+tools3/
 # Generated register headers
 hw/ip/*/sw
-
+otbn/crypto/
+otbn/crypto
+otbn/
 # JasperGold FPV Result
 jgproject/
-
+sw/
 # CDC result
 ._dbname
 ._idebug_exit_script
@@ -96,3 +101,9 @@ book
 # Hugo Lock
 .hugo_build.lock
 .venv
+
+# Claude generated layer (skills/agents/routing + work dirs; personal, never commit)
+.claude/
+
+# Vendored build-tool copy (do not commit)
+ninja/

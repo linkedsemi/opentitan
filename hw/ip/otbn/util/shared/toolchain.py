@@ -21,7 +21,9 @@ def find_tool(tool_name: str) -> str:
     neither environment variables is set and methods (3) and (4) fail.
     '''
     tool_env_var = 'RV32_TOOL_' + tool_name.upper()
+    print("tool_env_var = %s",tool_env_var)
     configured_tool_path = os.environ.get(tool_env_var)
+    print("configured_tool_path = %s",tool_env_var)
     if configured_tool_path is not None:
         if not os.path.exists(configured_tool_path):
             raise RuntimeError('No such file: {!r} (derived from the '
@@ -31,7 +33,7 @@ def find_tool(tool_name: str) -> str:
                                    tool_name))
         return configured_tool_path
 
-    expanded = 'riscv32-unknown-elf-' + tool_name
+    expanded = 'riscv64-unknown-elf-' + tool_name + '.exe'
     toolchain_path = os.environ.get('TOOLCHAIN_PATH')
     if toolchain_path is not None:
         tool_path = os.path.join(toolchain_path, 'bin', expanded)

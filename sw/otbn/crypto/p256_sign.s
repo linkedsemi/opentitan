@@ -96,11 +96,12 @@ p256_sign:
   la        x3, p256_u_n
   bn.lid    x2, 0(x3)
 
-  /* scalar multiplication with base point (projective)
+  /* scalar multiplication with base point (projective)  这里用到了k0 k1
      (x_1, y_1, z_1) = (w8, w9, w10) <= k*G = w0*(dmem[p256_gx], dmem[p256_gy]) */
   la        x21, p256_gx
   la        x22, p256_gy
-  jal       x1, scalar_mult_int
+
+  jal       x1, scalar_mult_int  
 
   /* Convert masked result back to affine coordinates.
      R = (x_a, y_a) = (w11, w12) */
@@ -115,7 +116,7 @@ p256_sign:
   li        x2, 28
   la        x3, p256_u_n
   bn.lid    x2, 0(x3)
-
+#4：k的逆元 ##################################################################################
   /* re-load first share of secret scalar k from dmem: w0,w1 = dmem[k0] */
   la        x16, k0
   li        x2, 0
@@ -132,17 +133,21 @@ p256_sign:
 
   /* Generate a random 127-bit number.
        w4 <= URND()[255:129] */
-  bn.wsrr  w4, URND
+  # bn.wsrr  w4, URND
+  bn.addi   w4, w31, 0 
+  # 这里暂时为0，如果不合适可以改为1，
   bn.rshi  w4, w31, w4 >> 129
 
   /* Add 1 to get a 128-bit nonzero scalar for masking.
        w4 <= w4 + 1 = alpha */
-  bn.addi  w4, w4, 1
-
+  bn.addi  w4, w4, 1  
+  # # # //        这里修改alpha的值固定为1.也就是上边URND直接给0
+# 拿两个随机值K0 K1都乘一个128bit的随机值然后求mod n
   /* w0 <= ([w0,w1] * w4) mod n = (k0 * alpha) mod n */
   bn.mov    w24, w0
   bn.mov    w25, w1
   bn.mov    w26, w4
+  
   jal       x1, mod_mul_320x128
   bn.mov    w0, w19
 
@@ -153,10 +158,10 @@ p256_sign:
 
   /* w0 <= (w0+w19) mod n = (k * alpha) mod n */
   bn.addm   w0, w0, w19
-
+# 然后再相加再求mod，再取K的逆元..............
   /* w1 <= w0^-1 mod n = (k * alpha)^-1 mod n */
   jal       x1, mod_inv
-
+#4 ##################################################################################
   /* Load first share of secret key d from dmem.
        w2,w3 = dmem[d0] */
   la        x16, d0
@@ -186,8 +191,9 @@ p256_sign:
   bn.mov    w26, w4
   jal       x1, mod_mul_320x128
 
+  # 这里拿到的密钥是mod n后完整的K
   /* w0 <= (w0+w19) mod n = (d * alpha) mod n */
-  bn.addm   w0, w0, w19
+  bn.addm   w0, w0, w19   
 
   /* Compare to 0.
      FG0.Z <= (w0 =? w31) = ((d * alpha) mod n =? 0) */
@@ -199,11 +205,11 @@ p256_sign:
      which violates ECDSA private key requirements. This could technically be
      triggered by an unlucky key manager seed, but the probability is so low (~1/n)
      that it more likely indicates a fault attack. */
-  jal       x1, trigger_fault_if_fg0_z
+  jal       x1, trigger_fault_if_fg0_z  # # //确保K的值不为0
 
   /* w24 = r <= w11  mod n */
-  bn.addm   w24, w11, w31
-
+  bn.addm   w24, w11, w31  # # //这里w11为随机值K点成后得到的点的x坐标，
+# w24为r
   /* Store r of signature in dmem.
        dmem[r] <= r = w24 */
   la        x19, r
@@ -213,14 +219,14 @@ p256_sign:
   /* w19 <= (w24 * w0) mod n = (r * d * alpha) mod n */
   bn.mov    w25, w0
   jal       x1, mod_mul_256x256
-
+  # 两边同时除以 alpha ，就等于没有alpha 了！！！！！！！！！！！！！！！！！！！！ 
   /* w0 <= (w1 * w19) mod n = ((k * alpha)^-1 * (r * d * alpha)) mod n
                             = (k^-1 * r * d) mod n */
   bn.mov    w24, w1
   bn.mov    w25, w19
   jal       x1, mod_mul_256x256
   bn.mov    w0, w19
-
+#  w0  = r*dA/k modn
   /* Load message from dmem:
        w24 = msg <= dmem[msg] */
   la        x18, msg
@@ -239,7 +245,7 @@ p256_sign:
 
   /* w0 = (w0 + w19) mod n = (k^-1*r*d + k^-1*msg) mod n = s */
   bn.addm   w0, w0, w19
-
+# s = w0
   /* Store s of signature in dmem.
        dmem[s] <= s = w0 */
   la        x20, s
@@ -247,6 +253,11 @@ p256_sign:
   bn.sid    x2, 0(x20)
 
   ret
+
+.globl end_flag
+end_flag:
+  bn.addi w22, w31, 0x55
+  ecall
 
 .section .bss
 
@@ -283,6 +294,7 @@ s:
 .weak d0
 d0:
   .zero 64
+  
 .balign 32
 .weak d1
 d1:

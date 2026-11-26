@@ -1,0 +1,13 @@
+# 编译
+python3 util/otbn_build.py -o ls_otbn/12_ecc_p256_pointops_verify/ -a -v -n p256_pointops \
+  ls_otbn/12_ecc_p256_pointops_verify/src/main.s \
+  ls_otbn/12_ecc_p256_pointops_verify/src/p256_base.s \
+  ls_otbn/12_ecc_p256_pointops_verify/src/p256_double_scalar.s
+
+# 仿真
+hw/ip/otbn/dv/otbnsim/standalone.py ls_otbn/12_ecc_p256_pointops_verify/p256_pointops.elf \
+  --dump-dmem ls_otbn/12_ecc_p256_pointops_verify/out_dmem \
+  --dump-regs ls_otbn/12_ecc_p256_pointops_verify/out_regs
+
+# 测试
+python3 ls_otbn/12_ecc_p256_pointops_verify/test_contract_vectors.py --curve p256

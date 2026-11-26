@@ -1,0 +1,10 @@
+/*
+ * Snippet for modules/hal/linkedsemi/hal_driver/inc/ls_otbn_rsa.h
+ *
+ * Add next to the existing MODE_RSA_*_MODEXP definitions.
+ * The values must match run_rsa_modexp.s exactly; the symbolic names may
+ * differ in your tree -- only the numeric values matter.
+ */
+
+#define MODE_RSA_1024_MODEXP  0x2a7   /* 128-byte modulus = 4 limbs  */
+#define MODE_RSA_1536_MODEXP  0x7c3   /* 192-byte modulus = 6 limbs  */

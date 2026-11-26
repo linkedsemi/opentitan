@@ -1,0 +1,11 @@
+
+
+
+util/otbn_build.py -o ls_otbn/sm2_v2/ -a -v -n otbn_sm2 ls_otbn/sm2_v2/src/sm2_base.s ls_otbn/sm2_v2/src/sm2_shared_key.s ls_otbn/sm2_v2/src/sm2_sign.s  ls_otbn/sm2_v2/src/sm2_verify.s ls_otbn/sm2_v2/src/sm2.s 
+
+
+
+hw/ip/otbn/dv/otbnsim/standalone.py  ls_otbn/sm2_v2/otbn_sm2.elf  --dump-stats ls_otbn/sm2_v2/out_state --dump-regs ls_otbn/sm2_v2/out_regs --dump-dmem ls_otbn/sm2_v2/out_dmem -v > ls_otbn/sm2_v2/process.txt
+
+
+hw/ip/otbn/util/otbn_objdump.py ls_otbn/sm2_v2/otbn_sm2.rv32embed.a > ls_otbn/sm2_v2/sm2.asm -g -e -t -G -s -S -x -D -r

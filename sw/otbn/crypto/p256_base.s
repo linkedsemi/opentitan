@@ -285,6 +285,7 @@ mod_mul_256x256:
  *
  * clobbered registers: w19, w20, w21, w22, w23, w24, w25
  * clobbered flag groups: FG0
+ * 输入w24为256bit随机数，w25为0，然后w26为1，w29为P256的阶n，w28为n的巴雷特常数，MOD寄存器中也就是为n
  */
 mod_mul_320x128:
   /* Compute the integer product of the operands x = a * b
@@ -341,6 +342,7 @@ mod_mul_320x128:
  *
  * clobbered registers: w19, w20, w21, w22, w23, w24, w25
  * clobbered flag groups: FG0
+ * 普通的标量乘 模运算，仍然使用mod_mul_256x256， 对于有限域P的模运算，可以用这个更加迅速
  */
 mul_modp:
   /* First, compute the high partial products (coefficient 2^192 or higher).
@@ -509,11 +511,13 @@ setup_modp:
   li        x2, 29
   la        x3, p256_p
   bn.lid    x2, 0(x3)
-  bn.wsrw   MOD, w29
+  bn.wsrw   MOD, w29 
+  #  p256_p的值到MOD和w29
 
   /* Compute the constant r256 for reduction modulo p.
        w28 <= 2^256 - p = r256 */
-  bn.sub   w28, w31, w29
+  bn.sub   w28, w31, w29  
+  # # 2^256 == 256bit全1 + 1的值，也就是 0，类似于16bit的0-1==65535
 
   /* Load the constant r448 for reduction modulo p.
      w29 <= dmem[p256_r448] = r448 */
@@ -1022,32 +1026,35 @@ mod_inv:
 fetch_proj_randomize:
 
   /* get random number from URND */
-  bn.wsrr   w16, URND
+  # bn.wsrr   w16, URND
 
   /* reduce random number
      w16 = z <= w16 mod p */
-  bn.addm   w16, w16, w31
+  # bn.addm   w16, w16, w31   #随机值求模n 到w16
+
+  bn.addi   w16, w31, 1 
 
   /* fetch x-coordinate from dmem
      w24 = x_a <= dmem[x22] = dmem[dptr_x] */
-  bn.lid    x10, 0(x21)
+  bn.lid    x10, 0(x21) 
+  # # w24 = p256_gx
 
   /* scale x-coordinate
      w14 = x <= w24*w16 = x_a*z  mod p */
-  bn.mov    w25, w16
-  jal       x1, mul_modp
-  bn.mov    w14, w19
+  bn.mov    w25, w16   #w25 = 1
+  jal       x1, mul_modp #w24 w25作为输入
+  bn.mov    w14, w19  #x的射影坐标给我w14
 
   /* fetch y-coordinate from dmem
      w24 = y_a <= dmem[x22] = dmem[dptr_y] */
-  bn.lid    x10, 0(x22)
+  bn.lid    x10, 0(x22) # w25 = p256_gy
 
   /* scale y-coordinate
      w15 = y <= w24*w16 = y_a*z  mod p */
-  bn.mov    w25, w16
+  bn.mov    w25, w16  # w25 = w16 = 1
   jal       x1, mul_modp
   bn.mov    w15, w19
-
+  #修改后，输入仿射坐标(x,y),返回射影坐标(x，y, 1)
   ret
 
 
@@ -1098,7 +1105,7 @@ proj_double:
  *
  * returns R = k*P = k*(x_p, y_p)
  *         with R, P being valid P-256 curve points in affine coordinates
- *              k being a 256 bit scalar
+ *              k being a 256 bit scalar     p和R是P256曲线上坐标点，K是一个25bit标量
  *
  * This routine performs scalar multiplication based on the group laws
  * of Weierstrass curves.
@@ -1152,13 +1159,16 @@ scalar_mult_int:
      w27 <= b = dmem[p256_b] */
   li        x2, 27
   la        x3, p256_b
-  bn.lid    x2, 0(x3)
+  bn.lid    x2, 0(x3)  # 加载b的值到w27
 
   /* get randomized projective coodinates of curve point
      P = (x_p, y_p, z_p) = (w8, w9, w10) = (w14, w15, w16) =
      (x*z mod p, y*z mod p, z) */
   li        x10, 24
+
   jal       x1, fetch_proj_randomize
+  #此函数修改后 ： P = (x_p, y_p, z_p) = (w8, w9, w10) = (w14, w15, w16) = (x*1 mod p, y*1 mod p, 1)
+  # = (x21,x22,1)，函数中，将z固定成了1而不是随机数，所以原坐标不会发生变化
   bn.mov    w8, w14
   bn.mov    w9, w15
   bn.mov    w10, w16
@@ -1166,7 +1176,7 @@ scalar_mult_int:
   /* Init 2P, this will be used for the addition part in the double-and-add
      loop when the bit at the current index is 1 for both shares of the scalar.
      2P = (w4, w5, w6) <= (w11, w12, w13) <= 2*(w8, w9, w10) = 2*P */
-  jal       x1, proj_double
+  jal       x1, proj_double  #点double，有z轴的坐标
   bn.mov    w4, w11
   bn.mov    w5, w12
   bn.mov    w6, w13
@@ -1181,21 +1191,21 @@ scalar_mult_int:
      word.
        w0,w1 <= [w0, w1] << 192 = k0 << 192
        w2,w3 <= [w2, w3] << 192 = k1 << 192 */
-  bn.rshi   w1, w1, w0 >> 64
-  bn.rshi   w0, w0, w31 >> 64
+  bn.rshi   w1, w1, w0 >> 64   # k0的高256bit放在w1
+  bn.rshi   w0, w0, w31 >> 64  # k0的最低64bit放在w0的高bit位
   bn.rshi   w3, w3, w2 >> 64
   bn.rshi   w2, w2, w31 >> 64
-
+  # w8 w9 w10是点Q 坐标(0,1,0)，w4 w5 w6是射影坐标(x,y,1)，w14 w15 w16 是新的影射坐标 (x,y,1)
   /* double-and-add loop with decreasing index */
   loopi     320, 34
 
     /* double point Q
        Q = (w11, w12, w13) <= 2*(w8, w9, w10) = 2*Q */
-    jal       x1, proj_double
+    jal       x1, proj_double  # Q点乘，影射坐标，结果给到w11 w12 w13
 
     /* re-fetch and randomize P again
        P = (w14, w15, w16) */
-    jal       x1, fetch_proj_randomize
+    jal       x1, fetch_proj_randomize #重新获取一个基于基点G坐标的新的影射坐标，随机的，但是随机值固定了
 
     /* probe if MSb of either of the two scalars (k0 or k1) but not both is 1.
        - If only one MSb is set, select P for addition
@@ -1209,7 +1219,7 @@ scalar_mult_int:
        destionation register (e.g. bn.sel w0, w0, w1). In this case, the
        hamming distance from the destination's previous value to its new value
        will be 0 in one of the cases and potentially reveal M.
-
+       判断上述的异或的结果给到M标志位，然后通过标志位选择将哪个值保存到W8 W9 W10
        P = (w8, w9, w10)
         <= (w0[255] xor w1[255])?P=(w14, w15, w16):2P=(w4, w5, w6) */
     bn.sel    w8, w14, w4, M
@@ -1246,14 +1256,21 @@ scalar_mult_int:
     bn.rshi   w2, w2, w31 >> 255
 
     /* init regs with random numbers from URND */
-    bn.wsrr   w11, URND
-    bn.wsrr   w12, URND
-    bn.wsrr   w13, URND
+    # bn.wsrr   w11, URND   #初始化寄存器用，也可以不初始化？
+    # bn.wsrr   w12, URND   #重新初始化初始化可能是为了防止被捕获?
+    # bn.wsrr   w13, URND
 
     /* get a fresh random number from URND and scale the coordinates of
        2P = (w3, w4, w5) (scaling each projective coordinate with same
        factor results in same point) */
-    bn.wsrr   w7, URND
+    # bn.wsrr   w7, URND  #w7随便给个值就行
+    # bn.mov     w11, w31
+    # bn.mov     w12, w31
+    # bn.mov     w13, w31
+    bn.mov     w11, w31
+    bn.mov     w12, w31
+    bn.mov     w13, w31
+    bn.addi     w7, w31, 1
 
     /* w4 = w4 * w7 */
     bn.mov    w24, w4
@@ -1279,7 +1296,8 @@ scalar_mult_int:
 
      FG0.Z <= if (w10 == 0) then 1 else 0 */
   bn.cmp    w10, w31
-  jal       x0, trigger_fault_if_fg0_z
+
+  jal       x0, trigger_fault_if_fg0_z  #如果FG0.Z == 1 ，触发故障，否则直接正确结束
 
 /**
  * P-256 scalar multiplication with base point G
@@ -1319,7 +1337,7 @@ p256_base_mult:
        w0,w1 = dmem[d0] */
   la        x16, d0
   li        x2, 0
-  bn.lid    x2, 0(x16++)
+  bn.lid    x2, 0(x16++) # （load integer form dmem）
   li        x2, 1
   bn.lid    x2, 0(x16)
 
@@ -1330,11 +1348,12 @@ p256_base_mult:
   bn.lid    x2, 0(x16++)
   li        x2, 3
   bn.lid    x2, 0(x16)
+  # 以上数据将d0 d1加载到w0 w1 w2 w3
 
   /* call internal scalar multiplication routine
      R = (x_p, y_p, z_p) = (w8, w9, w10) <= d*P = (w0 + w1)*P */
-  la        x21, p256_gx
-  la        x22, p256_gy
+  la        x21, p256_gx   #P256的基点G的x坐标
+  la        x22, p256_gy  #P256的基点G的y坐标
   jal       x1, scalar_mult_int
 
   /* Convert masked result back to affine coordinates.
@@ -1389,83 +1408,99 @@ p256_base_mult:
  * @param[in]  w31:  all-zero
  * @param[out] w15,w16:  first share of secret scalar t (320 bits)
  * @param[out] w17,w18:  second share of secret scalar t (320 bits)
- *
+ *  原本：生成几个随机数到这几个寄存器，然后验证过这两个320bit随机值相加后乘一个随机值后 求mod n不能为0
+ *  修改：w15给一个256bit的随机数，这个随机值要mod n后的值，其他寄存器全部为0。
  * clobbered registers: x2, x3, x20, w12 to w29
  * clobbered flag groups: FG0
  */
 p256_random_scalar:
+  bn.xor    w31, w31, w31
   /* Load the curve order n.
      w29 <= dmem[p256_n] = n */
-  li        x2, 29
-  la        x3, p256_n
-  bn.lid    x2, 0(x3)
+  li        x2, 29   # 将w29的地址给到 x2
+  la        x3, p256_n #加载p256曲线的子群的阶n的存储地址
+  bn.lid    x2, 0(x3) # 将 n的值存到 w29
 
   /* Copy n into the MOD register. */
-  bn.wsrw   MOD, w29
+  bn.wsrw   MOD, w29  # 将 n 加载到mod寄存器
 
   /* Load Barrett constant for n.
      w28 <= u_n = dmem[p256_u_n]  */
   li        x2, 28
   la        x3, p256_u_n
-  bn.lid    x2, 0(x3)
-
+  bn.lid    x2, 0(x3)    # 加载p256_u_n的数据到 w28 ，这个数据用于加速mod运算。。避免直接除法
+###############################/ w15 w16 w17 3个随机值
   random_scalar_retry:
   /* Obtain 768 bits of randomness from RND. */
-  bn.wsrr   w15, RND
-  bn.wsrr   w16, RND
-  bn.wsrr   w17, RND
+  # bn.wsrr   w15, RND
+  # bn.wsrr   w16, RND
+  # bn.wsrr   w17, RND   #生成768bit的随机数到3个寄存器
 
   /* XOR with bits from URND, just in case there's any vulnerability in EDN
      that lets the attacker recover bits before they reach OTBN. */
-  bn.wsrr   w20, URND
-  bn.xor    w15, w15, w20
-  bn.wsrr   w20, URND
-  bn.xor    w16, w16, w20
-  bn.wsrr   w20, URND
-  bn.xor    w17, w17, w20
-
+  # bn.wsrr   w20, URND
+  # bn.xor    w15, w15, w20
+  # bn.wsrr   w20, URND
+  # bn.xor    w16, w16, w20
+  # bn.wsrr   w20, URND
+  # bn.xor    w17, w17, w20  # 将之前生成的3个真随机异或3个假随机，然后重新写入w15 w16 17
+###############################/
   /* Shift bits to get 320-bit seeds.
      w18 <= w16[255:192]
      w16 <= w16[63:0] */
-  bn.rshi   w18, w31, w16 >> 192
-  bn.rshi   w20, w16, w31 >> 64
-  bn.rshi   w16, w20, w31 >> 192
-
+  # bn.rshi   w18, w31, w16 >> 192  # 把W16查分成2份分别作为W15 W17的 320bit的高64bit随机数
+  # bn.rshi   w20, w16, w31 >> 64 #
+  # bn.rshi   w16, w20, w31 >> 192  #
+  #上述代码应该是 bn.rshi   w16, w31, w20 >> 192
   /* Generate a random masking parameter.
      w14 <= URND(127) + 1 = x */
-  bn.wsrr   w14, URND
-  bn.addi   w14, w14, 1
+  # bn.wsrr   w14, URND
+  bn.addi   w14, w31, 1   # w14拿到一个假随机
+  /* load random from dmem
+     w15 <= dmem[random_seed0] */
+  li        x2, 15
+  la        x3, random_seed0
+  bn.lid    x2, 0(x3)
 
+  #  Refresh randmon seed
+  bn.addi   w15, w15, 33
+  bn.sid    x2, 0(x3)
+
+  /* init w16 to all-zero*/
+  bn.xor    w16, w16, w16
+# 将w15的随机数作为a0,w16的低64bit作为w15的补充a1，w14作为b，然后求c = a * b mod n，给到w12
   /* w12 <= ([w15,w16] * w14) mod n = (seed0 * x) mod n */
-  bn.mov    w24, w15
-  bn.mov    w25, w16
+  bn.mov    w24, w15   # w15 w14是个真随机异或假随机后的随机数
+  bn.mov    w25, w16  #  w16是经过位移后只有64bit的随机数 其余部分内容写入到w18
   bn.mov    w26, w14
-  jal       x1, mod_mul_320x128
+  jal       x1, mod_mul_320x128  
   bn.mov    w12, w19
 
+  /* init w17,w18 to all-zero*/
+  bn.xor    w17, w17, w17
+  bn.xor    w18, w18, w18
   /* w13 <= ([w17,w18] * w14) mod n = (seed1 * x) mod n */
-  bn.mov    w24, w17
-  bn.mov    w25, w18
-  bn.mov    w26, w14
-  jal       x1, mod_mul_320x128
-  bn.mov    w13, w19
-
+  # bn.mov    w24, w17
+  # bn.mov    w25, w18
+  # bn.mov    w26, w14
+  # jal       x1, mod_mul_320x128
+  bn.mov    w13, w31
+  #拿到两个随机数 W13 W12，这里的x为w14的随机值
+  #集合率分配律交换律....反正正常加减乘除的方式计算，每一步单独求mod n
   /* w12 <= (w12 + w13) mod n = ((seed0 + seed1) * x) mod n */
   bn.addm   w12, w12, w13
 
   /* Compare to 0.
      FG0.Z <= (w12 =? w31) = ((seed0 + seed1) mod n =? 0) */
-  bn.cmp    w12, w31
+  bn.cmp    w12, w31   # w12和w31比较，w31为全0，比较结果放到FG0寄存器
 
   /* Read the FG0.Z flag (position 3).
      x2 <= 8 if FG0.Z else 0 */
-  csrrw     x2, FG0, x0
-  andi      x2, x2, 8
+  csrrw     x2, FG0, x0  # FG0读到x2。 然后写 0到FG2 ,结果在FG2 的bit3位置
+  andi      x2, x2, 8  #x2 = x2 & 8
 
   /* Retry if x2 != 0. */
   bne       x2, x0, random_scalar_retry
-
-  /* If we get here, then (seed0 + seed1) mod n is nonzero mod n; return. */
 
   ret
 
@@ -1491,11 +1526,11 @@ p256_generate_random_key:
 
   /* Write first share to DMEM.
        dmem[d0] <= w15, w16 = d0 */
-  la        x20, d0
-  li        x2, 15
-  bn.sid    x2, 0(x20++)
+  la        x20, d0   # 加载d0的地址到x20
+  li        x2, 15    # 加载15到x2，15是w15的地址
+  bn.sid    x2, 0(x20++) # （sid :Store Integer to DMEM），x2的内容存储到x20所指向的地址，然后x20指向x16
   li        x2, 16
-  bn.sid    x2, 0(x20)
+  bn.sid    x2, 0(x20) # x16存储到d0[32]地址
 
   /* Write second share to DMEM.
        dmem[d1] <= w15, w16 = d0 */
@@ -1605,8 +1640,10 @@ boolean_to_arithmetic:
 
   /* Fetch 321 bits of randomness from URND.
        [w2, w1] <= gamma */
-  bn.wsrr   w1, URND
-  bn.wsrr   w2, URND
+  # bn.wsrr   w1, URND
+  # bn.wsrr   w2, URND
+  bn.addi   w1, w31, 1
+  bn.addi   w2, w31, 1
   bn.rshi   w2, w31, w2 >> 191
 
   /* [w4, w3] <= [w21, w20] ^ [w2, w1] = s0 ^ gamma */
@@ -1647,8 +1684,10 @@ boolean_to_arithmetic:
   bn.rshi   w21, w31, w21 >> 191
 
   /* apply fresh mask to w20 and w21 before xoring with w3 and w4 */
-  bn.wsrr   w28, RND
-  bn.wsrr   w29, RND
+  # bn.wsrr   w28, RND
+  # bn.wsrr   w29, RND
+  bn.addi   w28, w31, 0
+  bn.addi   w29, w31, 0
   bn.xor    w20, w28, w20
   bn.xor    w21, w29, w21
 
@@ -1947,4 +1986,10 @@ d1:
 .balign 32
 .weak x_r
 x_r:
+  .zero 32
+
+/* random seed */
+.balign 32
+.weak random_seed0
+random_seed0:
   .zero 32

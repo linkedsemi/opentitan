@@ -95,6 +95,7 @@ def main() -> int:
     has_disasm = snoop_disasm_flags(args)
 
     objdump = find_tool('objdump')
+    print("objdump = %s",objdump)
     try:
         if not has_disasm:
             cmd = [objdump] + args

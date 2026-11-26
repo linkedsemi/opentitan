@@ -1,0 +1,20 @@
+# 编译
+python3 util/otbn_build.py -o ls_otbn/11_ecc_p384_pointops_verify/ -a -v -n p384_pointops \
+  ls_otbn/11_ecc_p384_pointops_verify/src/main.s \
+  ls_otbn/11_ecc_p384_pointops_verify/src/p384_base.s \
+  ls_otbn/11_ecc_p384_pointops_verify/src/p384_internal_mult.s \
+  ls_otbn/11_ecc_p384_pointops_verify/src/p384_modinv.s \
+  ls_otbn/11_ecc_p384_pointops_verify/src/p384_double_scalar.s
+
+# 仿真
+hw/ip/otbn/dv/otbnsim/standalone.py ls_otbn/11_ecc_p384_pointops_verify/p384_pointops.elf \
+  --dump-dmem ls_otbn/11_ecc_p384_pointops_verify/out_dmem \
+  --dump-regs ls_otbn/11_ecc_p384_pointops_verify/out_regs
+
+# 反汇编
+hw/ip/otbn/util/otbn_objdump.py ls_otbn/11_ecc_p384_pointops_verify/p384_pointops.rv32embed.o \
+  > ls_otbn/11_ecc_p384_pointops_verify/p384_pointops.asm \
+  -g -e -t -G -s -S -x -D -r
+
+# 测试
+python3 ls_otbn/11_ecc_p384_pointops_verify/test_p384_pointops.py

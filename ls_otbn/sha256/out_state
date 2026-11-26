@@ -1,0 +1,40 @@
+
+Execution time
+--------------
+OTBN executed 3 instructions in 8 cycles.
+The execution stalled for 5 cycles (166.7 percent).
+The execution would take 0.00 ms @ 100 MHz.
+
+
+Instruction frequencies
+-----------------------
+instruction      count
+-------------  -------
+lui                  1
+addi                 1
+lw                   1
+
+
+Basic block statistics
+----------------------
+
+Number of instructions within a basic block
+
+# of instr.    frequency
+-------------  -----------
+
+
+Number of instructions within an extended basic block
+
+# of instr.    frequency
+-------------  -----------
+
+Function call statistics
+------------------------
+No functions were called.
+
+
+Loop statistics
+---------------
+Loops: 0
+

@@ -44,6 +44,9 @@ import tempfile
 from pathlib import Path
 from typing import List, Optional, Tuple
 
+otbn_util_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../hw/ip/otbn/util'))
+sys.path.append(otbn_util_path)
+
 import otbn_as
 import otbn_ld
 from elftools.elf.elffile import ELFFile, SymbolTableSection  # type: ignore

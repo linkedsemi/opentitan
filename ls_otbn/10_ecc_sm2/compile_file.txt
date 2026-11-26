@@ -1,0 +1,2 @@
+src/main.s
+src/sm2_base.s

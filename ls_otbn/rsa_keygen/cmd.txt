@@ -1,0 +1,25 @@
+# 编译
+python3 util/otbn_build.py -o ls_otbn/rsa_keygen/ -a -v -n rsa_keygen \
+  ls_otbn/rsa_keygen/src/gcd.s \
+  ls_otbn/rsa_keygen/src/lcm.s \
+  ls_otbn/rsa_keygen/src/mul.s \
+  ls_otbn/rsa_keygen/src/div.s \
+  ls_otbn/rsa_keygen/src/montmul.s \
+  ls_otbn/rsa_keygen/src/primality.s \
+  ls_otbn/rsa_keygen/src/rsa_keygen.s \
+  ls_otbn/rsa_keygen/src/main.s
+
+# 仿真
+python3 hw/ip/otbn/dv/otbnsim/standalone.py \
+  ls_otbn/rsa_keygen/rsa_keygen.elf \
+  --dump-dmem ls_otbn/rsa_keygen/out_dmem \
+  --dump-regs ls_otbn/rsa_keygen/out_regs
+
+# 反汇编
+python3 hw/ip/otbn/util/otbn_objdump.py \
+  ls_otbn/rsa_keygen/rsa_keygen.rv32embed.o \
+  -g -e -t -G -s -S -x -D -r \
+  > ls_otbn/rsa_keygen/rsa_keygen.asm
+
+# 测试
+python3 ls_otbn/rsa_keygen/test_rsa_keygen.py

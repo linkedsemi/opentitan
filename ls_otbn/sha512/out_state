@@ -1,0 +1,56 @@
+
+Execution time
+--------------
+OTBN executed 15 instructions in 21 cycles.
+The execution stalled for 6 cycles (40.0 percent).
+The execution would take 0.00 ms @ 100 MHz.
+
+
+Instruction frequencies
+-----------------------
+instruction      count
+-------------  -------
+lui                  5
+addi                 5
+sw                   2
+jal                  1
+bn.xor               1
+lw                   1
+
+
+Basic block statistics
+----------------------
+
+Number of instructions within a basic block
+
+  # of instr.    frequency
+-------------  -----------
+           11            1
+
+
+Number of instructions within an extended basic block
+
+# of instr.    frequency
+-------------  -----------
+
+Function call statistics
+------------------------
+Function 0x30 (sha512)
+  is called from the following functions
+    * 1 times by function 0x0 (state)
+  from the following call sites
+    * 1 times from 0x28 (state+0x28)
+  calls
+    no other function (leaf function).
+
+
+Of a total of 1 function calls, there were
+  1 function calls to a function with only one call site (call/ret can be replaced with static jumps)
+  0 leaf function calls (no function prologue/epilogue needed)
+Overall, 0 of 1 (0.00 percent) calls need full function call semantics.
+
+
+Loop statistics
+---------------
+Loops: 0
+
